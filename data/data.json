@@ -1,0 +1,65 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstname": "Sarah",
+      "lastname": "Johnson",
+      "email": "sarah.johnson@company.com",
+      "phoneNumber": "+1-555-0123",
+      "profilePicture": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150",
+      "skills": ["JavaScript", "React", "Node.js", "TypeScript"],
+      "bio": "Full-stack developer with 5 years of experience building modern web applications. Passionate about clean code and user experience.",
+      "status": "office",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "firstname": "Michael",
+      "lastname": "Chen",
+      "email": "michael.chen@company.com",
+      "phoneNumber": "+1-555-0124",
+      "profilePicture": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "skills": ["Python", "Django", "PostgreSQL", "Docker"],
+      "bio": "Backend engineer focused on scalable systems and database optimization. Coffee enthusiast and amateur photographer.",
+      "status": "remote",
+      "role": "user"
+    },
+    {
+      "id": "3",
+      "firstname": "Emily",
+      "lastname": "Rodriguez",
+      "email": "emily.rodriguez@company.com",
+      "phoneNumber": "+1-555-0125",
+      "profilePicture": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+      "skills": [
+        "UI/UX Design",
+        "Figma",
+        "Adobe Creative Suite",
+        "Prototyping"
+      ],
+      "bio": "Creative designer with an eye for detail and user-centered design principles. Love turning complex problems into simple solutions.",
+      "status": "vacation",
+      "role": "user"
+    },
+    {
+      "id": "4",
+      "firstname": "David",
+      "lastname": "Wilson",
+      "email": "david.wilson@company.com",
+      "phoneNumber": "+1-555-0126",
+      "profilePicture": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+      "skills": ["DevOps", "AWS", "Kubernetes", "CI/CD"],
+      "bio": "DevOps engineer ensuring smooth deployments and reliable infrastructure. Always looking for ways to automate repetitive tasks.",
+      "status": "office",
+      "role": "user"
+    }
+  ],
+  "departments": [
+    {
+      "id": "1",
+      "name": "Engineering",
+      "description": "Responsible for developing and maintaining the company's software products.",
+      "members": ["1", "2", "4"]
+    }
+  ]
+}
