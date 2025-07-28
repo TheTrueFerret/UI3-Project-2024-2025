@@ -1,3 +1,9 @@
+'use client'
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
+
 export default function AppLayout({
   children,
 }: Readonly<{
@@ -5,7 +11,9 @@ export default function AppLayout({
 }>) {
   return (
     <div>
-      <main>{children}</main>
+      <QueryClientProvider client={queryClient}>
+        <main>{children}</main>
+      </QueryClientProvider>
     </div>
   );
 }

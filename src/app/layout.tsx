@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
 import "./globals.css";
-
+import axios from "axios";
+import UserContextProvider from "@/context/UserContextProvider";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   description: "A simple desk management app",
 };
 
+axios.defaults.baseURL = process.env.NEXT_PUBLIC_JSON_BACKEND_URL;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -20,11 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`bg-white text-black ${openSans.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <UserContextProvider>
+        <body
+          className={`bg-white text-black ${openSans.variable} antialiased`}
+        >
+          {children}
+        </body>
+      </UserContextProvider>
     </html>
   );
 }

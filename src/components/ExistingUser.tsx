@@ -1,10 +1,38 @@
-import Image from "next/image";
+"use client";
 
-export function ExistingUser() {
+import Image from "next/image";
+import { User } from "@/models/User";
+
+interface ExistingUserProps {
+  user: User;
+  onClick: () => void;
+}
+
+export function ExistingUser({ user, onClick }: ExistingUserProps) {
+  const initials = `${user.firstname?.[0] || ""}${user.lastname?.[0] || ""}`.toUpperCase();
+
   return (
-    <div className="flex flex-row justify-center items-center">
-      <Image src={""} alt={""}></Image>
-      <p>i am a user</p>
+    <div
+      onClick={onClick}
+      className="cursor-pointer flex flex-row items-center gap-4 p-3 border rounded hover:bg-neutral-100 transition"
+    >
+      {user.profilePicture ? (
+        <Image
+          src={user.profilePicture}
+          alt={`${user.firstname} ${user.lastname}`}
+          width={40}
+          height={40}
+          className="rounded-full object-cover"
+        />
+      ) : (
+        <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold">
+          {initials}
+        </div>
+      )}
+      <div className="flex flex-col">
+        <p className="font-medium">{user.firstname} {user.lastname}</p>
+        <p className="text-sm text-gray-600">{user.email}</p>
+      </div>
     </div>
   );
 }

@@ -1,11 +1,42 @@
-import Link from "next/link";
+'use client'
 
+import { ExistingUser } from "@/components/ExistingUser";
+import { UserContext } from "@/context/UserContext";
+import { useUsers } from "@/hooks/useUsers";
+import { User } from "@/models/User";
+import { useRouter } from "next/navigation";
+import { useContext } from "react";
+
+// TODO use server components to fetch the users (this is something that optimizes the page a bit)
 export default function LoginPage() {
+  const router = useRouter();
+  const { loginAs } = useContext(UserContext);
+  const { users, isLoading, isError } = useUsers();
+
+  const handleLogin = async (userId: number) => {
+    await loginAs(userId);
+    router.push("/dashboard");
+  };
+
+  if (isLoading) {
+    return <p>Loading users...</p>;
+  }
+
+  if (isError) {
+    return <p>Failed to load users</p>;
+  }
+
   return (
-    <div className="flex flex-col justify-center items-center">
-      <h1>Login</h1>
-      <div className="flex flex-col justify-center items-center">
-        <Link href="/dashboard">temp login button</Link>
+    <div className="flex flex-col items-center gap-6 mt-10">
+      <h1 className="text-2xl font-bold">Login</h1>
+      <div className="grid gap-4">
+        {users?.map((user: User) => (
+          <ExistingUser
+            key={user.id}
+            user={user}
+            onClick={() => handleLogin(user.id)}
+          />
+        ))}
       </div>
     </div>
   );
