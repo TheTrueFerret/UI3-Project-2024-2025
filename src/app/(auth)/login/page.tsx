@@ -15,7 +15,7 @@ export default function LoginPage() {
 
   const handleLogin = async (userId: number) => {
     await loginAs(userId);
-    router.push("/dashboard");
+    router.push("/app");
   };
 
   if (isLoading) {

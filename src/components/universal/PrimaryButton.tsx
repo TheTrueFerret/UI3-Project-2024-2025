@@ -12,10 +12,10 @@ interface PrimaryButtonProps {
 }
 
 const colorClasses = {
-  blue: 'bg-blue-600 hover:bg-blue-700',
-  indigo: 'bg-indigo-600 hover:bg-indigo-700', 
-  rose: 'bg-rose-600 hover:bg-rose-700',
-  amber: 'bg-amber-500 hover:bg-amber-600'
+  blue: 'bg-blue-600 border-blue-600 hover:bg-blue-700',
+  indigo: 'bg-indigo-600 border-indigo-600 hover:bg-indigo-700', 
+  rose: 'bg-rose-600 border-rose-600 hover:bg-rose-700',
+  amber: 'bg-amber-500 border-amber-500 hover:bg-amber-600'
 };
 
 export function PrimaryButton({ name, href, onClick, color = 'indigo' }: PrimaryButtonProps) {
@@ -31,7 +31,7 @@ export function PrimaryButton({ name, href, onClick, color = 'indigo' }: Primary
 
   return (
     <button
-      className={`${colorClasses[color]} text-white font-bold py-4 px-6 rounded-xl shadow-xl transition-colors`}
+      className={`${colorClasses[color]} border-1 cursor-pointer text-white font-bold py-4 px-6 rounded-xl shadow-xl transition-colors`}
       onClick={handleClick}
     >
       {name}

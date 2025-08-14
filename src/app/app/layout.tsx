@@ -1,0 +1,23 @@
+"use client";
+
+import { Sidebar } from "@/components/Sidebar";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
+
+export default function AppLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <div className="flex flex-row h-screen bg-neutral-50">
+        <Sidebar />
+        <main className="w-full h-full">
+          {children}
+        </main>
+      </div>
+    </QueryClientProvider>
+  );
+}

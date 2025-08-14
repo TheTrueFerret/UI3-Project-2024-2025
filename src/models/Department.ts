@@ -1,8 +1,9 @@
 
 
 export interface Department {
-  id: string;
+  id: string | null;
   name: string;
+  description: string;
   width: number;
   height: number;
 }

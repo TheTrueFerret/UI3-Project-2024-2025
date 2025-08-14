@@ -14,7 +14,7 @@ export function ExistingUser({ user, onClick }: ExistingUserProps) {
   return (
     <div
       onClick={onClick}
-      className="cursor-pointer flex flex-row items-center gap-4 p-3 border rounded hover:bg-neutral-100 transition"
+      className="cursor-pointer flex flex-row items-center gap-4 p-6 shadow-lg rounded-2xl hover:shadow-xl transition"
     >
       {user.profilePicture ? (
         <Image
@@ -25,13 +25,13 @@ export function ExistingUser({ user, onClick }: ExistingUserProps) {
           className="rounded-full object-cover"
         />
       ) : (
-        <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold">
+        <div className="w-10 h-10 rounded-full bg-neutral-300 flex items-center justify-center text-white font-semibold">
           {initials}
         </div>
       )}
       <div className="flex flex-col">
         <p className="font-medium">{user.firstname} {user.lastname}</p>
-        <p className="text-sm text-gray-600">{user.email}</p>
+        <p className="text-sm text-neutral-600">{user.email}</p>
       </div>
     </div>
   );
