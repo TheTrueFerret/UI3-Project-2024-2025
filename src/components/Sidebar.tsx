@@ -1,22 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Account } from "./Account";
+import { useContext } from "react";
+import { SecurityContext } from "@/context/SecurityContext";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { logout } = useContext(SecurityContext);
 
   const navigationItems = [
     {
       name: "Dashboard",
       href: "/app",
+      icon: "icon-[material-symbols--dashboard-rounded]",
     },
     {
       name: "Departments",
       href: "/app/departments",
+      icon: "icon-[material-symbols--apartment-rounded]",
     },
     {
       name: "Employees",
       href: "/app/employees",
+      icon: "icon-[material-symbols--groups-rounded]",
     },
   ];
 
@@ -31,56 +38,69 @@ export function Sidebar() {
     <nav className="h-full w-32 py-4 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo/Brand Section */}
       <div className="flex items-center w-full justify-center">
-        <div className="flex items-center justify-center w-14 h-14">
+        <Link className="flex items-center justify-center w-20 h-20" href={"/"}>
           <Image
             src="/logo-transparent.png"
             alt="DeskManager3000 Logo"
-            width={56}
-            height={56}
-            className="w-full h-full object-contain"
+            width={80}
+            height={80}
+            className="w-20 h-20"
           />
-        </div>
+        </Link>
+      </div>
+
+      {/* Account Section */}
+      <div className="mt-4 py-4 border-t border-gray-100">
+        <Account />
       </div>
 
       {/* Navigation Items */}
-      <div className="flex-1 px-3 py-6 space-y-1">
+      <div className="flex-1 flex flex-col gap-4 px-3 py-6 space-y-1">
         {navigationItems.map((item) => {
-          {/* const Icon = item.icon; */}
           return (
             <Link
               key={item.name}
               href={item.href}
-              className={`flex justify-center items-center p-3 text-sm font-medium rounded-xl transition-colors duration-150 ease-in-out
+              className={`flex flex-col justify-center items-center p-3 text-sm font-semibold rounded-xl transition-colors duration-150 ease-in-out
               ${
                 isActive(item.href)
-                  ? "bg-indigo-700 text-white"
-                  : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+                  ? "bg-indigo-600 hover:bg-indigo-700 text-white"
+                  : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
               }
             `}
             >
-              {/*<Icon className={`mr-3 h-5 w-5 ${isActive(item.href) ? "text-blue-600" : "text-gray-400"}`} />*/}
-              {item.name}
+              <span
+                className={`${item.icon} h-5 w-5`}
+                style={{ width: "48px", height: "48px" }}
+              />
+              <p>{item.name}</p>
             </Link>
           );
         })}
       </div>
 
-      {/* Account Section at Bottom */}
+      {/* Settings Section */}
       <div className="px-4 py-4 border-t border-gray-100">
         <Link
-          href="/account"
+          href="/settings"
           className={`
-          flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors duration-150 ease-in-out
-          ${
-            isActive("/account")
-              ? "bg-blue-50 text-blue-700 border-r-2 border-blue-600"
-              : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
-          }
+          flex items-center px-3 py-2.5 text-sm font-medium rounded-lg 
+          transition-colors duration-150 ease-in-out
+          text-gray-700 hover:bg-gray-50 hover:text-gray-900
         `}
         >
-          {/* <User className={`mr-3 h-5 w-5 ${isActive("/account") ? "text-blue-600" : "text-gray-400"}`} /> */}
-          Account
+          Settings
         </Link>
+        <button
+          onClick={() => logout()}
+          className={`
+          flex items-center px-3 py-2.5 text-sm font-medium rounded-lg 
+          transition-colors duration-150 ease-in-out cursor-pointer 
+          text-gray-700 hover:bg-gray-50 hover:text-gray-900
+        `}
+        >
+          Logout
+        </button>
       </div>
     </nav>
   );

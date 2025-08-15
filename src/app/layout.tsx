@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import axios from "axios";
-import UserContextProvider from "@/context/UserContextProvider";
+import SecurityContextProvider from "@/context/SecurityContextProvider";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -23,13 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <UserContextProvider>
+      <SecurityContextProvider>
         <body
           className={`bg-white text-black ${openSans.variable} antialiased`}
         >
           {children}
         </body>
-      </UserContextProvider>
+      </SecurityContextProvider>
     </html>
   );
 }

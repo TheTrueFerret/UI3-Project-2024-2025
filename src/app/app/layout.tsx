@@ -1,5 +1,6 @@
-"use client";
+'use client';
 
+import { RouteGuard } from "@/components/RouteGuard";
 import { Sidebar } from "@/components/Sidebar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -12,12 +13,12 @@ export default function AppLayout({
 }>) {
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex flex-row h-screen bg-neutral-50">
-        <Sidebar />
-        <main className="w-full h-full">
-          {children}
-        </main>
-      </div>
+      <RouteGuard requireAuth={true}>
+        <div className="flex flex-row h-screen bg-neutral-50">
+          <Sidebar />
+          <main className="w-full h-full">{children}</main>
+        </div>
+      </RouteGuard>
     </QueryClientProvider>
   );
 }

@@ -12,7 +12,7 @@ export function DepartmentItem({
   description = "No description provided.",
 }: DepartmentItemProps) {
   return (
-    <Link href={`/departments/${id}`} className="block">
+    <Link href={`/app/departments/${id}`} className="block">
       <div className="bg-white rounded-2xl p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
         <div className="flex items-start space-x-4">
           <div

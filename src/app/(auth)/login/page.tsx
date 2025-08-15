@@ -1,7 +1,7 @@
 'use client'
 
 import { ExistingUser } from "@/components/ExistingUser";
-import { UserContext } from "@/context/UserContext";
+import { SecurityContext } from "@/context/SecurityContext";
 import { useUsers } from "@/hooks/useUsers";
 import { User } from "@/models/User";
 import { useRouter } from "next/navigation";
@@ -10,7 +10,7 @@ import { useContext } from "react";
 // TODO use server components to fetch the users (this is something that optimizes the page a bit)
 export default function LoginPage() {
   const router = useRouter();
-  const { loginAs } = useContext(UserContext);
+  const { loginAs } = useContext(SecurityContext);
   const { users, isLoading, isError } = useUsers();
 
   const handleLogin = async (userId: number) => {
