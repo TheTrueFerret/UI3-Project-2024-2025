@@ -35,18 +35,18 @@ export function Sidebar() {
   };
 
   return (
-    <nav className="h-full w-32 py-4 bg-white text-sm font-semibold border-r border-gray-200 flex flex-col">
+    <nav className="h-full w-24 sm:w-32 sm:py-4 bg-white text-sm font-semibold border-r border-gray-200 flex flex-col">
       {/* Account Section */}
       <Account />
 
       {/* Navigation Items */}
-      <div className="flex-1 flex flex-col gap-4 px-3 py-6 space-y-1 border-t border-gray-100">
+      <div className="flex-1 flex flex-col sm:gap-4 sm:px-3 sm:py-6 space-y-1 border-t border-gray-100">
         {navigationItems.map((item) => {
           return (
             <Link
               key={item.name}
               href={item.href}
-              className={`flex flex-col justify-center items-center p-3 rounded-xl transition-colors duration-150 ease-in-out
+              className={`flex flex-col justify-center items-center p-3 sm:rounded-xl transition-colors duration-150 ease-in-out
               ${
                 isActive(item.href)
                   ? "bg-indigo-600 hover:bg-indigo-700 text-white"
@@ -65,7 +65,7 @@ export function Sidebar() {
       </div>
 
       {/* Settings Section */}
-      <div className="flex flex-col gap-6 px-4 py-4 border-t border-gray-100">
+      <div className="flex flex-col mb-8 sm:gap-6 sm:px-4 sm:py-4 border-t border-gray-100">
         <Link
           href="/settings"
           className={`

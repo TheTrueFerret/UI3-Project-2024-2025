@@ -14,9 +14,9 @@ export default function AppLayout({
   return (
     <QueryClientProvider client={queryClient}>
       <RouteGuard requireAuth={true}>
-        <div className="flex flex-row h-screen bg-neutral-50">
+        <div className="flex flex-row w-screen h-screen bg-neutral-50">
           <Sidebar />
-          <main className="w-full h-full">{children}</main>
+          <main className="w-full h-screen">{children}</main>
         </div>
       </RouteGuard>
     </QueryClientProvider>
