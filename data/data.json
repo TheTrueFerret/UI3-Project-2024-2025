@@ -74,6 +74,7 @@
       "id": "1",
       "name": "Engineering",
       "description": "Responsible for building and maintaining the company's software products.",
+      "image": "engineering.jpg",
       "width": 20,
       "height": 10
     },
@@ -81,6 +82,7 @@
       "id": "2",
       "name": "Design",
       "description": "Responsible for building and maintaining the company's looks",
+      "image": "design.jpg",
       "width": 10,
       "height": 5
     }
