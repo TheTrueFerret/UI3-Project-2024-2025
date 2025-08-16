@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import { useDepartments } from "@/hooks/useDepartments";
-import { Modal } from "./universal/Modal";
-import { SecondaryButton } from "./universal/SecondaryButton";
-import { PrimaryButton } from "./universal/PrimaryButton";
+import { Modal } from "./../universal/Modal";
+import { SecondaryButton } from "./../universal/SecondaryButton";
+import { PrimaryButton } from "./../universal/PrimaryButton";
 
 type Props = {
   isOpen: boolean;
@@ -79,24 +79,6 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-neutral-700">
-            Description
-          </label>
-          <textarea
-            value={form.description}
-            onChange={(e) =>
-              setForm((s) => ({ ...s, description: e.target.value }))
-            }
-            className="mt-2 w-full rounded-xl border border-neutral-100
-                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
-                       focus:ring-2 focus:ring-neutral-200 resize-none"
-            rows={4}
-            placeholder="Short description (optional)"
-            aria-label="Department description"
-          />
-        </div>
-
         <div className="w-full flex flex-row gap-6">
           <div>
             <label className="block text-sm font-medium text-neutral-700">
@@ -132,6 +114,24 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
               aria-label="Department height"
             />
           </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-neutral-700">
+            Description
+          </label>
+          <textarea
+            value={form.description}
+            onChange={(e) =>
+              setForm((s) => ({ ...s, description: e.target.value }))
+            }
+            className="mt-2 w-full rounded-xl border border-neutral-100
+                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
+                       focus:ring-2 focus:ring-neutral-200 resize-none"
+            rows={4}
+            placeholder="Short description (optional)"
+            aria-label="Department description"
+          />
         </div>
 
         {createError ? (

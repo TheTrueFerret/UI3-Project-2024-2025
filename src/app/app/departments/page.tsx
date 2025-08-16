@@ -1,6 +1,6 @@
 "use client";
-import CreateDepartmentModal from "@/components/CreateDepartmentModal";
-import { DepartmentItem } from "@/components/DepartmentItem";
+import CreateDepartmentModal from "@/components/departments/CreateDepartmentModal";
+import { DepartmentItem } from "@/components/departments/DepartmentItem";
 import { PrimaryButton } from "@/components/universal/PrimaryButton";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useState } from "react";
@@ -26,13 +26,8 @@ export default function DepartmentsPage() {
         </header>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="animate-pulse bg-white shadow-xl rounded-2xl p-5 h-28"
-              />
-            ))}
+          <div>
+          {/* TODO loading state component */}
           </div>
         ) : isError ? (
           <div className="p-6 bg-white shadow-xl rounded-2xl text-red-600">
@@ -40,16 +35,12 @@ export default function DepartmentsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {departments?.map(
-              (d: { id: string | null; name: string; description?: string }) => (
+            {departments?.map((d) => (
                 <DepartmentItem
                   key={d.id}
-                  id={d.id}
-                  name={d.name}
-                  description={d.description}
+                  department={d}
                 />
-              )
-            )}
+            ))}
           </div>
         )}
       </div>

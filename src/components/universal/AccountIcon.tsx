@@ -19,8 +19,7 @@ export function AccountIcon({ user }: AccountIconProps) {
       className={`
               w-14 h-14 rounded-full flex items-center justify-center text-white font-semibold text-xl
               transition-all duration-200 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2
-              bg-indigo-600 hover:bg-indigo-700
-              
+              bg-indigo-600
             `}
       title={`View ${user.firstname} ${user.lastname}'s profile`}
     >

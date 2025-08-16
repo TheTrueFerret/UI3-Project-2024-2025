@@ -1,9 +1,12 @@
 'use client'
 
+import { EmployeeItem } from "@/components/employees/EmployeeItem";
 import { PrimaryButton } from "@/components/universal/PrimaryButton";
+import { useUsers } from "@/hooks/useUsers";
 import { useState } from "react";
 
 export default function EmployeesPage() {
+  const { users, isLoading, isError } = useUsers();
   const [showCreate, setShowCreate] = useState(false);
 
   return (
@@ -24,6 +27,26 @@ export default function EmployeesPage() {
             />
           </div>
         </header>
+
+        {isLoading ? (
+          <div>
+          {/* TODO loading state component */}
+          </div>
+        ) : isError ? (
+          <div className="p-6 bg-white shadow-xl rounded-2xl text-red-600">
+            Unable to load departments. Try refreshing.
+          </div>
+        ) : (
+          <div className="flex flex-col justify-center gap-6">
+            {users?.map((e) => (
+                <EmployeeItem
+                  key={e.id}
+                  user={e}
+                />
+            ))}
+          </div>
+        )}
+        
       </div>
     </div>
   );

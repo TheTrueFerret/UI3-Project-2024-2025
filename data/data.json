@@ -83,20 +83,6 @@
       "description": "Responsible for building and maintaining the company's looks",
       "width": 10,
       "height": 5
-    },
-    {
-      "id": null,
-      "name": "test",
-      "description": "test",
-      "width": "3",
-      "height": "5"
-    },
-    {
-      "id": null,
-      "name": "a new one!!!",
-      "description": "testing",
-      "width": 5,
-      "height": 5
     }
   ]
 }
