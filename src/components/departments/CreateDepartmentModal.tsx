@@ -44,7 +44,7 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
         name: form.name.trim(),
         description: form.description.trim(),
         width: form.width,
-        height: form.height
+        height: form.height,
       });
 
       // Reset form and close modal on success
@@ -70,16 +70,14 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
           <input
             value={form.name}
             onChange={(e) => setForm((s) => ({ ...s, name: e.target.value }))}
-            className="mt-2 w-full rounded-xl border border-neutral-100
-                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
-                       focus:ring-2 focus:ring-neutral-200"
+            className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
             placeholder="Engineering"
             required
             aria-label="Department name"
           />
         </div>
 
-        <div className="w-full flex flex-row gap-6">
+        <div className="flex w-full flex-row gap-6">
           <div>
             <label className="block text-sm font-medium text-neutral-700">
               width
@@ -89,9 +87,7 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
               onChange={(e) =>
                 setForm((s) => ({ ...s, width: Number(e.target.value) }))
               }
-              className="mt-2 w-full rounded-xl border border-neutral-100
-                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
-                       focus:ring-2 focus:ring-neutral-200"
+              className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
               placeholder="Engineering"
               required
               aria-label="Department width"
@@ -106,9 +102,7 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
               onChange={(e) =>
                 setForm((s) => ({ ...s, height: Number(e.target.value) }))
               }
-              className="mt-2 w-full rounded-xl border border-neutral-100
-                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
-                       focus:ring-2 focus:ring-neutral-200"
+              className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
               placeholder=""
               required
               aria-label="Department height"
@@ -125,9 +119,7 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
             onChange={(e) =>
               setForm((s) => ({ ...s, description: e.target.value }))
             }
-            className="mt-2 w-full rounded-xl border border-neutral-100
-                       px-4 py-2 text-sm bg-neutral-50 focus:outline-none
-                       focus:ring-2 focus:ring-neutral-200 resize-none"
+            className="mt-2 w-full resize-none rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
             rows={4}
             placeholder="Short description (optional)"
             aria-label="Department description"
@@ -142,7 +134,10 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
 
         <div className="flex items-center justify-end gap-3 pt-2">
           <SecondaryButton name={"Cancel"} onClick={onClose} />
-          <PrimaryButton name={creating ? "Creating..." : "Create"} onClick={handleCreate} />
+          <PrimaryButton
+            name={creating ? "Creating..." : "Create"}
+            onClick={handleCreate}
+          />
         </div>
       </form>
     </Modal>

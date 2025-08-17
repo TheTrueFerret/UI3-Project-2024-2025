@@ -1,5 +1,3 @@
-
-
 export interface Department {
   id: string | null;
   name: string;

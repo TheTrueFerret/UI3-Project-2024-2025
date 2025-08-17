@@ -10,7 +10,7 @@ export default function AuthLayout({
   return (
     <div className="">
       <QueryClientProvider client={queryClient}>
-        <main className="h-screen w-screen flex flex-col justify-center items-center">
+        <main className="flex h-screen w-screen flex-col items-center justify-center">
           {children}
         </main>
       </QueryClientProvider>

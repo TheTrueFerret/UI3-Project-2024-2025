@@ -1,10 +1,3 @@
-
-
-
 export function Footer() {
-  return (
-    <footer>
-      a footer
-    </footer>
-  )
+  return <footer>a footer</footer>;
 }

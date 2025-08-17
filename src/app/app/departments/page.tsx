@@ -10,36 +10,34 @@ export default function DepartmentsPage() {
   const [showCreate, setShowCreate] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen p-8 bg-neutral-50">
-      <div className="max-w-7xl w-full mx-auto">
-        <header className="flex flex-row justify-between w-full mb-6">
+    <div className="flex min-h-screen flex-col p-8">
+      <div className="mx-auto w-full max-w-7xl">
+        <header className="mb-6 flex w-full flex-row justify-between">
           <div>
             <h1 className="text-2xl font-bold">Departments</h1>
-            <p className="text-sm text-neutral-600 mt-1">
+            <p className="mt-1 text-sm text-neutral-600">
               Browse departments - click any card to open.
             </p>
           </div>
 
           <div className="mt-1">
-            <PrimaryButton name={"Create Department"} onClick={() => setShowCreate(true)}/>
+            <PrimaryButton
+              name={"Create Department"}
+              onClick={() => setShowCreate(true)}
+            />
           </div>
         </header>
 
         {isLoading ? (
-          <div>
-          {/* TODO loading state component */}
-          </div>
+          <div>{/* TODO loading state component */}</div>
         ) : isError ? (
-          <div className="p-6 bg-white shadow-xl rounded-2xl text-red-600">
+          <div className="rounded-2xl bg-white p-6 text-red-600 shadow-xl">
             Unable to load departments. Try refreshing.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {departments?.map((d) => (
-                <DepartmentItem
-                  key={d.id}
-                  department={d}
-                />
+              <DepartmentItem key={d.id} department={d} />
             ))}
           </div>
         )}

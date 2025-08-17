@@ -1,8 +1,10 @@
-'use client';
+"use client";
 
-
-
-export default function DepartmentPage({ params }: { params: { slug: string } }) {
+export default function DepartmentPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
   return (
     <div>
       <h1>Department Page</h1>
@@ -10,5 +12,3 @@ export default function DepartmentPage({ params }: { params: { slug: string } })
     </div>
   );
 }
-
-

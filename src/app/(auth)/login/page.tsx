@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { ExistingUser } from "@/components/ExistingUser";
 import { SecurityContext } from "@/context/SecurityContext";
@@ -27,7 +27,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 mt-10">
+    <div className="mt-10 flex flex-col items-center gap-6">
       <h1 className="text-2xl font-bold">Login</h1>
       <div className="grid gap-4">
         {users?.map((user: User) => (

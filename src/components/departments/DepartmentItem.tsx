@@ -9,23 +9,23 @@ export interface DepartmentItemProps {
 export function DepartmentItem({ department }: DepartmentItemProps) {
   return (
     <Link href={`/app/departments/${department.id}`} className="block">
-      <div className="bg-white rounded-2xl p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg border border-gray-100">
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md">
         <div className="flex items-start space-x-4">
-          <div className="flex-1 min-w-0">
-           <div className="w-full h-48 rounded-xl overflow-hidden bg-gray-100">
-              <Image 
-                className="w-full h-full object-cover" 
-                src={`/${department.image}`} 
-                width={400} 
-                height={400} 
+          <div className="min-w-0 flex-1">
+            <div className="h-48 w-full overflow-hidden rounded-xl bg-gray-100">
+              <Image
+                className="h-full w-full object-cover"
+                src={`/${department.image}`}
+                width={400}
+                height={400}
                 alt={department.name}
               />
             </div>
 
-            <h3 className="pt-2 text-lg font-semibold text-neutral-900 truncate">
+            <h3 className="truncate pt-2 text-lg font-semibold text-neutral-900">
               {department.name}
             </h3>
-            <p className="mt-1 text-sm text-neutral-600 line-clamp-3">
+            <p className="mt-1 line-clamp-3 text-sm text-neutral-600">
               {department.description}
             </p>
           </div>

@@ -1,9 +1,3 @@
-
-
-
-
 export default function RegisterPage() {
-  return (
-    <div>register a new user</div>
-  )
+  return <div>register a new user</div>;
 }

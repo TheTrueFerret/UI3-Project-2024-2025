@@ -12,3 +12,21 @@ export async function getUser(userId: number) {
   const { data: user } = await axios.get<User>(`/users/${userId}`);
   return user;
 }
+
+export async function deleteUser(userId: number) {
+  await axios.delete(`/users/${userId}`);
+  return userId;
+}
+
+export async function createUser(user: User) {
+  const { data: newUser } = await axios.post<User>("/users", user);
+  return newUser;
+}
+
+export async function updateUser(user: User) {
+  const { data: updatedUser } = await axios.put<User>(
+    `/users/${user.id}`,
+    user,
+  );
+  return updatedUser;
+}

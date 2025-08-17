@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { User } from "@/models/User";
 import { createContext } from "react";
@@ -8,15 +8,15 @@ export interface SecurityContextType {
   user: User | null;
   loginAs: (id: number) => Promise<void>;
   logout: () => void;
-  
+
   // Authentication & Authorization
   isAuthenticated: () => boolean;
   hasRole: (role: string) => boolean;
   getCurrentUser: () => User | null;
-  
+
   // Additional utilities
   isOwner: (resourceUserId: number) => boolean;
-  initializing: boolean
+  initializing: boolean;
 }
 
 export const SecurityContext = createContext<SecurityContextType>({
@@ -24,13 +24,13 @@ export const SecurityContext = createContext<SecurityContextType>({
   user: null,
   loginAs: async () => {},
   logout: () => {},
-  
+
   // Authentication & Authorization
   isAuthenticated: () => false,
   hasRole: () => false,
   getCurrentUser: () => null,
-  
+
   // Additional utilities
   isOwner: () => false,
-  initializing: false
+  initializing: false,
 });

@@ -1,4 +1,3 @@
-
 export interface User {
   id: number;
   firstname: string;
@@ -12,6 +11,6 @@ export interface User {
   role: Role;
 }
 
-export type Status = 'office' | 'remote' | 'vacation' | 'sick';
+export type Status = "office" | "remote" | "vacation" | "sick";
 
-export type Role = 'admin' | 'user';
+export type Role = "admin" | "user";

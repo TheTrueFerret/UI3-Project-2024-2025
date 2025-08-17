@@ -12,13 +12,18 @@ interface SecondaryButtonProps {
 }
 
 const colorClasses = {
-  blue: 'border-blue-600 text-blue-600 hover:border-blue-700',
-  indigo: 'border-indigo-600 text-indigo-600 hover:border-indigo-700', 
-  rose: 'border-rose-600 text-rose-600 hover:border-rose-700',
-  amber: 'border-amber-500 text-amber-500 hover:border-amber-600'
+  blue: "border-blue-600 text-blue-600 hover:border-blue-700",
+  indigo: "border-indigo-600 text-indigo-600 hover:border-indigo-700",
+  rose: "border-rose-600 text-rose-600 hover:border-rose-700",
+  amber: "border-amber-500 text-amber-500 hover:border-amber-600",
 };
 
-export function SecondaryButton({ name, href, onClick, color = 'indigo' }: SecondaryButtonProps) {
+export function SecondaryButton({
+  name,
+  href,
+  onClick,
+  color = "indigo",
+}: SecondaryButtonProps) {
   const router = useRouter();
 
   function handleClick() {
@@ -31,7 +36,7 @@ export function SecondaryButton({ name, href, onClick, color = 'indigo' }: Secon
 
   return (
     <button
-      className={`border-2 ${colorClasses[color]} cursor-pointer hover:bg-neutral-100 font-bold py-4 px-6 rounded-xl shadow-xl transition-colors`}
+      className={`border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-6 py-4 font-bold shadow-xl transition-colors hover:bg-neutral-100`}
       onClick={handleClick}
     >
       {name}

@@ -3,28 +3,28 @@ import { PrimaryButton } from "@/components/universal/PrimaryButton";
 
 export default function HomePage() {
   return (
-    <section className="w-screen h-screen flex flex-col justify-center items-center px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="flex h-screen w-screen flex-col items-center justify-center px-6">
+      <div className="mx-auto max-w-4xl text-center">
         {/* Logo */}
-        <div className="flex justify-center mb-8">
-          <div className="w-24 h-24 p-4 bg-white rounded-3xl shadow-lg">
+        <div className="mb-8 flex justify-center">
+          <div className="h-24 w-24 rounded-3xl bg-white p-4 shadow-lg">
             <Image
               src="/logo-transparent.png"
               alt="DeskManager3000 Logo"
               width={64}
               height={64}
-              className="w-full h-full object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
         </div>
 
         {/* Main Heading */}
-        <h1 className="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+        <h1 className="mb-6 text-6xl leading-tight font-bold md:text-7xl">
           Desk<span className="text-indigo-600">Manager</span>3000
         </h1>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
+        <div className="mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <PrimaryButton name="Get Started" href="/login" color="indigo" />
         </div>
       </div>

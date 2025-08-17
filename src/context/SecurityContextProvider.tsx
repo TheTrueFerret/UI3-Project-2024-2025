@@ -5,17 +5,17 @@ import { ReactNode, useEffect, useState } from "react";
 import { getUser } from "@/services/userService";
 import { SecurityContext } from "./SecurityContext";
 
-interface UserRoleProviderProps {
+interface UserContextProviderProps {
   children: ReactNode;
 }
 
 export default function SecurityContextProvider({
   children,
-}: UserRoleProviderProps) {
+}: UserContextProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [initializing, setInitializing] = useState<boolean>(true);
 
-// Restore session from sessionStorage on mount
+  // Restore session from sessionStorage on mount
   useEffect(() => {
     const restore = async () => {
       const stored = sessionStorage.getItem("userId");
@@ -62,29 +62,29 @@ export default function SecurityContextProvider({
   async function logout() {
     sessionStorage.removeItem("userId");
     setUser(null);
-  };
+  }
 
   function isAuthenticated() {
-      return user !== null && user !== undefined;
+    return user !== null && user !== undefined;
   }
 
   function getCurrentUser() {
     return user;
-  };
+  }
 
   function hasRole(role: string) {
     if (!user) return false;
-    
+
     if (user.role) {
       return user.role === role;
     }
-    
+
     return false;
-  };
+  }
 
   function isOwner(resourceUserId: number) {
     return user?.id === resourceUserId;
-  };
+  }
 
   const contextValue = {
     // User management

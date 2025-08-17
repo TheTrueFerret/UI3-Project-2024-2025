@@ -5,15 +5,10 @@
       "firstname": "Sarah",
       "lastname": "Johnson",
       "email": "sarah.johnson@company.com",
-      "phoneNumber": "+1-555-0123",
+      "phoneNumber": "+32468175211",
       "profilePicture": null,
-      "skills": [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "TypeScript"
-      ],
-      "bio": "Full-stack developer with 5 years of experience building modern web applications. Passionate about clean code and user experience.",
+      "skills": ["JavaScript", "React", "Node.js", "TypeScript"],
+      "bio": "Full-stack developer with 10000 years of experience building modern web applications. Passionate about clean code and user experience.",
       "status": "office",
       "role": "admin"
     },
@@ -24,12 +19,7 @@
       "email": "michael.chen@company.com",
       "phoneNumber": "+1-555-0124",
       "profilePicture": null,
-      "skills": [
-        "Python",
-        "Django",
-        "PostgreSQL",
-        "Docker"
-      ],
+      "skills": ["Python", "Django", "PostgreSQL", "Docker"],
       "bio": "Backend engineer focused on scalable systems and database optimization. Coffee enthusiast and amateur photographer.",
       "status": "remote",
       "role": "user"
@@ -58,12 +48,7 @@
       "email": "david.wilson@company.com",
       "phoneNumber": "+1-555-0126",
       "profilePicture": null,
-      "skills": [
-        "DevOps",
-        "AWS",
-        "Kubernetes",
-        "CI/CD"
-      ],
+      "skills": ["DevOps", "AWS", "Kubernetes", "CI/CD"],
       "bio": "DevOps engineer ensuring smooth deployments and reliable infrastructure. Always looking for ways to automate repetitive tasks.",
       "status": "office",
       "role": "user"
