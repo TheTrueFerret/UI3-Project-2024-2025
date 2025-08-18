@@ -1,4 +1,4 @@
-import { PrimaryButton } from "@/components/universal/PrimaryButton";
+import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 
 export default function DashboardPage() {
   return (

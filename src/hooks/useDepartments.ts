@@ -1,5 +1,5 @@
 import { Department } from "@/models/Department";
-import { createDepartment, getDepartments } from "@/services/departmentService";
+import { createDepartment, deleteDepartment, getDepartments, updateDepartment } from "@/services/departmentService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useDepartments() {
@@ -31,7 +31,43 @@ export function useDepartments() {
     },
   });
 
-  // async function deleteDepartment(id: string) { ... }
+
+  const {
+    mutate: mutateDeleteDepartment,
+    isPending: isDeletingDepartment,
+    isError: isDeletingDepartmentError,
+  } = useMutation({
+    mutationFn: async (id: number) => {
+      if (!departments) {
+        throw new Error("Departments data is not available.");
+      }
+      await deleteDepartment(id);
+      return departments.filter((dept) => dept.id !== id);
+    },
+    onSuccess: (newDepartments) => {
+      queryClient.setQueryData(["departments"], newDepartments);
+    },
+  });
+
+  const {
+    mutate: mutateUpdateDepartment,
+    isPending: isUpdatingDepartment,
+    isError: isUpdatingDepartmentError,
+  } = useMutation({
+    mutationFn: async (department: Department) => {
+      if (!departments) {
+        throw new Error("Departments data is not available.");
+      }
+      const updatedDepartment = await updateDepartment(department);
+      return departments.map((dept) =>
+        dept.id === updatedDepartment.id ? updatedDepartment : dept
+      );
+    },
+    onSuccess: (newDepartments) => {
+      queryClient.setQueryData(["departments"], newDepartments);
+    },
+  })
+
 
   return {
     isLoading,
@@ -40,5 +76,11 @@ export function useDepartments() {
     createDepartment: mutateCreateDepartment,
     isCreatingDepartment,
     isCreatingDepartmentError,
+    deleteDepartment: mutateDeleteDepartment,
+    isDeletingDepartment,
+    isDeletingDepartmentError,
+    updateDepartment: mutateUpdateDepartment,
+    isUpdatingDepartment,
+    isUpdatingDepartmentError,
   };
 }

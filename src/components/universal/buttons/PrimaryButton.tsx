@@ -9,6 +9,7 @@ interface PrimaryButtonProps {
   href?: string;
   onClick?: () => void;
   color?: ButtonColor;
+  icon?: string;
 }
 
 const colorClasses = {
@@ -23,6 +24,7 @@ export function PrimaryButton({
   href,
   onClick,
   color = "indigo",
+  icon,
 }: PrimaryButtonProps) {
   const router = useRouter();
 
@@ -36,9 +38,10 @@ export function PrimaryButton({
 
   return (
     <button
-      className={`${colorClasses[color]} cursor-pointer rounded-xl border-1 px-6 py-4 font-bold text-white shadow-xl transition-colors`}
+      className={`flex flex-row gap-2 ${colorClasses[color]} cursor-pointer rounded-xl border-1 px-5 py-3 text-sm font-bold text-white shadow-xl transition-colors`}
       onClick={handleClick}
     >
+      {icon && <span className={`${icon} h-5 w-5`} />}
       {name}
     </button>
   );

@@ -4,14 +4,15 @@ import { AccountIcon } from "@/components/universal/AccountIcon";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
-import { SecondaryButton } from "@/components/universal/SecondaryButton";
 import { StatusBadge } from "@/components/universal/StatusBadge";
+import { SecondaryButton } from "@/components/universal/buttons/SecondaryButton";
 import { useUser } from "@/hooks/useUser";
 import Link from "next/link";
-import React from "react";
+import React, { use } from "react";
 
-export default function EmployeePage({ params }: { params: { id: number } }) {
-  const { user, isLoading, isError } = useUser(params.id);
+export default function EmployeePage({ params }: { params: Promise<{ id: number }> }) {
+  const resolvedParams = use(params);
+  const { user, isLoading, isError } = useUser(resolvedParams.id);
 
   // Role badge component
   function RoleBadge({ role }: { role: string }) {

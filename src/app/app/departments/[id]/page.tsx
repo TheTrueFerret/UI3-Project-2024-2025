@@ -4,21 +4,22 @@ import { DepartmentGrid } from "@/components/department/DepartmentGrid";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
-import { SecondaryButton } from "@/components/universal/SecondaryButton";
+import { SecondaryButton } from "@/components/universal/buttons/SecondaryButton";
 import { SecurityContext } from "@/context/SecurityContext";
 import { useDepartment } from "@/hooks/useDepartment";
-import { useContext } from "react";
+import { use, useContext } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 
-export default function DepartmentPage({ params }: { params: { id: number } }) {
+export default function DepartmentPage({ params }: { params: Promise<{ id: number }> }) {
   const { hasRole } = useContext(SecurityContext);
+  const resolvedParams = use(params);
 
   const {
     department,
     isError: isErrorDepartment,
     isLoading: isLoadingDepartment,
-  } = useDepartment(params.id);
+  } = useDepartment(resolvedParams.id);
 
   if (isLoadingDepartment) {
     return <LoadingIcon />;

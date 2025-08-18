@@ -2,16 +2,22 @@
 
 import CreateDepartmentModal from "@/components/departments/CreateDepartmentModal";
 import { DepartmentItem } from "@/components/departments/DepartmentItem";
+import { EditDepartmentModal } from "@/components/departments/EditDepartmentModal";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
-import { PrimaryButton } from "@/components/universal/PrimaryButton";
+import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 import { useDepartments } from "@/hooks/useDepartments";
+import { DepartmentFormData } from "@/schema/DepartmentSchema";
 import { useState } from "react";
 
 export default function DepartmentsPage() {
-  const { departments, isError, isLoading } = useDepartments();
+  const { departments, isError, isLoading, deleteDepartment } =
+    useDepartments();
   const [showCreate, setShowCreate] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
+  const [selectedDepartment, setSelectedDepartment] =
+    useState<DepartmentFormData | null>(null);
 
   if (isLoading) {
     return <LoadingIcon />;
@@ -41,12 +47,36 @@ export default function DepartmentsPage() {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {departments?.map((d) => (
-          <DepartmentItem key={d.id} department={d} />
+          <DepartmentItem
+            key={d.id}
+            department={d}
+            onEdit={() => {
+              // store selected department then open the edit modal
+              setSelectedDepartment({
+                id: d.id ?? null,
+                name: d.name,
+                description: d.description,
+                image: d.image ?? "",
+                width: d.width ?? 0,
+                height: d.height ?? 0,
+              });
+              setShowEdit(true);
+            }}
+            onDelete={() => deleteDepartment(d.id ?? 0)}
+          />
         ))}
       </div>
       <CreateDepartmentModal
         isOpen={showCreate}
         onClose={() => setShowCreate(false)}
+      />
+      <EditDepartmentModal
+        isOpen={showEdit}
+        onClose={() => {
+          setShowEdit(false)
+          setSelectedDepartment(null)
+        }}
+        department={selectedDepartment ?? undefined}
       />
     </MainContent>
   );

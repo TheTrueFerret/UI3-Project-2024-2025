@@ -21,9 +21,9 @@ export async function createDepartment(department: Department) {
   return newDepartment;
 }
 
-export async function updateDepartment(id: number, department: Department) {
+export async function updateDepartment(department: Department) {
   const { data: updatedDepartment } = await axios.put<Department>(
-    `/departments/${id}`,
+    `/departments/${department.id}`,
     department,
   );
   return updatedDepartment;

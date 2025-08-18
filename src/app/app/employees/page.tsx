@@ -4,7 +4,7 @@ import { EmployeeItem } from "@/components/employees/EmployeeItem";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
-import { PrimaryButton } from "@/components/universal/PrimaryButton";
+import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 import { useUsers } from "@/hooks/useUsers";
 import { useState } from "react";
 

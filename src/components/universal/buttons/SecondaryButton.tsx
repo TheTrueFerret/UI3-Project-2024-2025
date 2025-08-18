@@ -24,7 +24,7 @@ export function SecondaryButton({
   href,
   onClick,
   color = "indigo",
-  icon
+  icon,
 }: SecondaryButtonProps) {
   const router = useRouter();
 
@@ -38,10 +38,10 @@ export function SecondaryButton({
 
   return (
     <button
-      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 font-bold text-sm shadow-xl transition-colors hover:bg-neutral-200`}
+      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 text-sm font-bold shadow-xl transition-colors hover:bg-neutral-200`}
       onClick={handleClick}
     >
-      <span className={`${icon} w-5 h-5`} />
+      {icon && <span className={`${icon} h-5 w-5`} />}
       {name}
     </button>
   );

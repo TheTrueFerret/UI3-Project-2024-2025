@@ -1,5 +1,5 @@
+import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 import Image from "next/image";
-import { PrimaryButton } from "@/components/universal/PrimaryButton";
 
 export default function HomePage() {
   return (

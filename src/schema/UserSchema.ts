@@ -9,7 +9,7 @@ export const userSchema = z.object({
     .string()
     .min(1, "Last name is required")
     .max(50, "Last name must be less than 50 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  email: z.email("Please enter a valid email address"),
   phoneNumber: z
     .string()
     .min(1, "Phone number is required")

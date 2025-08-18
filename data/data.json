@@ -3,7 +3,7 @@
     {
       "id": "1",
       "firstname": "Sarah",
-      "lastname": "Johnson",
+      "lastname": "John",
       "email": "sarah.johnson@company.com",
       "phoneNumber": "+32468175211",
       "profilePicture": null,
@@ -14,7 +14,7 @@
         "TypeScript"
       ],
       "bio": "Full-stack developer with 10000 years of experience building modern web applications. Passionate about clean code and user experience.",
-      "status": "office",
+      "status": "remote",
       "role": "admin"
     },
     {
@@ -90,8 +90,8 @@
   "desks": [
     {
       "id": "A1",
-      "x": 10,
-      "y": 4,
+      "x": 7,
+      "y": 2,
       "width": 4,
       "height": 2,
       "departmentId": 1
