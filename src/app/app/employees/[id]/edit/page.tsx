@@ -4,13 +4,11 @@ import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
 import { SecondaryButton } from "@/components/universal/buttons/SecondaryButton";
-import { useForm, Controller } from 'react-hook-form';
 import { useUser } from "@/hooks/useUser";
 import { UserFormData, userSchema } from "@/schema/UserSchema";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useEffect, use } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { EmployeeForm } from "@/components/employees/EmployeeForm";
+import { use } from "react";
 
 export default function EditEmployeePage({
   params,
@@ -19,84 +17,32 @@ export default function EditEmployeePage({
 }) {
   const router = useRouter();
   const resolvedParams = use(params);
-  const { user, isLoading, isError, updateUserAsync, isUpdating, updateError } = useUser(resolvedParams.id);
-  
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-    reset,
-    watch,
-    setValue,
-    getValues
-  } = useForm<UserFormData>({
-    resolver: zodResolver(userSchema), // Fixed: use userSchema instead of UserForm
-    defaultValues: {
-      firstname: "",
-      lastname: "",
-      email: "",
-      phoneNumber: "",
-      bio: "",
-      role: "user",
-      skills: [],
-      status: "office",
-    }
-  });
+  const { user, isLoading, isError, updateUserAsync, isUpdating, updateError } =
+    useUser(resolvedParams.id);
 
-  const [newSkill, setNewSkill] = useState("");
-  const skills = watch("skills"); // Watch skills array for real-time updates
-  const bio = watch("bio"); // Watch bio for character count
+  if (isLoading) return <LoadingIcon />;
+  if (isError || !user) return <ErrorCard />;
 
-  // Populate form when user data loads
-  useEffect(() => {
-    if (user) {
-      reset({
-        firstname: user.firstname,
-        lastname: user.lastname,
-        email: user.email,
-        phoneNumber: user.phoneNumber,
-        bio: user.bio || "",
-        skills: user.skills || [],
-        status: user.status,
-        role: user.role,
-      });
-    }
-  }, [user, reset]);
-
-  const addSkill = () => {
-    if (newSkill.trim() && !skills.includes(newSkill.trim())) {
-      const currentSkills = getValues("skills");
-      setValue("skills", [...currentSkills, newSkill.trim()]);
-      setNewSkill("");
-    }
+  const defaultValues: UserFormData = {
+    firstname: user.firstname,
+    lastname: user.lastname,
+    email: user.email,
+    phoneNumber: user.phoneNumber,
+    bio: user.bio ?? "",
+    skills: user.skills ?? [],
+    role: (user.role as UserFormData["role"]) ?? "user",
+    status: (user.status as UserFormData["status"]) ?? "office",
   };
 
-  const removeSkill = (skillToRemove: string) => {
-    const currentSkills = getValues("skills");
-    setValue("skills", currentSkills.filter((skill) => skill !== skillToRemove));
-  };
+  async function onSubmit(data: UserFormData) {
+    const updatedUser = {
+      ...user,
+      ...data,
+      id: resolvedParams.id,
+    };
 
-  const onSubmit = async (data: UserFormData) => {
-    try {
-      const updatedUser = {
-        ...user,
-        ...data,
-        id: resolvedParams.id,
-      };
-
-      await updateUserAsync(updatedUser);
-      router.push(`/app/employees/${resolvedParams.id}`);
-    } catch (error) {
-      console.error("Error updating employee:", error);
-    }
-  };
-
-  if (isLoading) {
-    return <LoadingIcon />;
-  }
-
-  if (isError || !user) {
-    return <ErrorCard />;
+    await updateUserAsync(updatedUser);
+    router.push(`/app/employees/${resolvedParams.id}`);
   }
 
   return (
@@ -113,290 +59,25 @@ export default function EditEmployeePage({
           </h1>
         </div>
       </header>
-      
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="rounded-2xl border border-gray-200 bg-white p-8"
-      >
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* First Name */}
-          <div>
-            <label
-              htmlFor="firstname"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              First Name *
-            </label>
-            <Controller
-              name="firstname"
-              control={control}
-              render={({ field }) => (
-                <input
-                  {...field}
-                  type="text"
-                  id="firstname"
-                  className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                    errors.firstname ? "border-red-500" : "border-gray-300"
-                  }`}
-                  placeholder="Enter first name"
-                />
-              )}
-            />
-            {errors.firstname && (
-              <p className="mt-1 text-sm text-red-500">{errors.firstname.message}</p>
-            )}
-          </div>
 
-          {/* Last Name */}
-          <div>
-            <label
-              htmlFor="lastname"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              Last Name *
-            </label>
-            <Controller
-              name="lastname"
-              control={control}
-              render={({ field }) => (
-                <input
-                  {...field}
-                  type="text"
-                  id="lastname"
-                  className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                    errors.lastname ? "border-red-500" : "border-gray-300"
-                  }`}
-                  placeholder="Enter last name"
-                />
-              )}
-            />
-            {errors.lastname && (
-              <p className="mt-1 text-sm text-red-500">{errors.lastname.message}</p>
-            )}
-          </div>
+      {/* EmployeeForm will initialize with defaultValues.
+          key={user.id} forces a remount when a different user is loaded */}
+      <EmployeeForm
+        key={user.id ?? "edit-employee"}
+        defaultValues={defaultValues}
+        onSubmit={onSubmit}
+        onCancel={() => router.push(`/app/employees/${resolvedParams.id}`)}
+        submitLabel={isUpdating ? "Saving..." : "Save Changes"}
+      />
 
-          {/* Email */}
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              Email Address *
-            </label>
-            <Controller
-              name="email"
-              control={control}
-              render={({ field }) => (
-                <input
-                  {...field}
-                  type="email"
-                  id="email"
-                  className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                    errors.email ? "border-red-500" : "border-gray-300"
-                  }`}
-                  placeholder="Enter email address"
-                />
-              )}
-            />
-            {errors.email && (
-              <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
-            )}
-          </div>
-
-          {/* Phone Number */}
-          <div>
-            <label
-              htmlFor="phoneNumber"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              Phone Number *
-            </label>
-            <Controller
-              name="phoneNumber"
-              control={control}
-              render={({ field }) => (
-                <input
-                  {...field}
-                  type="tel"
-                  id="phoneNumber"
-                  className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                    errors.phoneNumber ? "border-red-500" : "border-gray-300"
-                  }`}
-                  placeholder="Enter phone number"
-                />
-              )}
-            />
-            {errors.phoneNumber && (
-              <p className="mt-1 text-sm text-red-500">{errors.phoneNumber.message}</p>
-            )}
-          </div>
-
-          {/* Status */}
-          <div>
-            <label
-              htmlFor="status"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              Status
-            </label>
-            <Controller
-              name="status"
-              control={control}
-              render={({ field }) => (
-                <select
-                  {...field}
-                  id="status"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="office">In Office</option>
-                  <option value="remote">Remote</option>
-                  <option value="vacation">On Vacation</option>
-                  <option value="sick">Sick Leave</option>
-                </select>
-              )}
-            />
-          </div>
-
-          {/* Role */}
-          <div>
-            <label
-              htmlFor="role"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
-              Role
-            </label>
-            <Controller
-              name="role"
-              control={control}
-              render={({ field }) => (
-                <select
-                  {...field}
-                  id="role"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="user">User</option>
-                  <option value="admin">Admin</option>
-                </select>
-              )}
-            />
-          </div>
-        </div>
-
-        {/* Bio */}
-        <div className="mt-6">
-          <label
-            htmlFor="bio"
-            className="mb-2 block text-sm font-medium text-gray-700"
-          >
-            Bio
-          </label>
-          <Controller
-            name="bio"
-            control={control}
-            render={({ field }) => (
-              <textarea
-                {...field}
-                id="bio"
-                rows={4}
-                className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                  errors.bio ? "border-red-500" : "border-gray-300"
-                }`}
-                placeholder="Enter employee bio..."
-              />
-            )}
-          />
-          {errors.bio && (
-            <p className="mt-1 text-sm text-red-500">{errors.bio.message}</p>
-          )}
-          <p className="mt-1 text-sm text-gray-500">
-            {(bio || "").length}/500 characters
+      {updateError && (
+        <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
+          <p className="text-sm text-red-600">
+            Error updating employee:{" "}
+            {String(updateError.message ?? updateError)}
           </p>
         </div>
-
-        {/* Skills */}
-        <div className="mt-6">
-          <label className="mb-2 block text-sm font-medium text-gray-700">
-            Skills & Expertise
-          </label>
-          <div className="mb-3 flex gap-2">
-            <input
-              type="text"
-              value={newSkill}
-              onChange={(e) => setNewSkill(e.target.value)}
-              onKeyDown={(e) =>
-                e.key === "Enter" && (e.preventDefault(), addSkill())
-              }
-              className="flex-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-              placeholder="Add a skill..."
-            />
-            <button
-              type="button"
-              onClick={addSkill}
-              className="flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
-            >
-              <span className="h-4 w-4" />
-              Add
-            </button>
-          </div>
-
-          {skills && skills.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {skills.map((skill, index) => (
-                <span
-                  key={index}
-                  className="inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700"
-                >
-                  {skill}
-                  <button
-                    type="button"
-                    onClick={() => removeSkill(skill)}
-                    className="ml-2 text-indigo-500 hover:text-indigo-700"
-                  >
-                    <span className="h-3 w-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Display update error if any */}
-        {updateError && (
-          <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
-            <p className="text-sm text-red-600">
-              Error updating employee: {updateError.message}
-            </p>
-          </div>
-        )}
-
-        {/* Form Actions */}
-        <div className="mt-8 flex justify-end gap-4 border-t border-gray-200 pt-6">
-          <Link
-            href={`/app/employees/${resolvedParams.id}`}
-            className="flex items-center gap-2 rounded-lg bg-gray-100 px-6 py-2 text-gray-700 transition-colors hover:bg-gray-200"
-          >
-            <span className="h-4 w-4" />
-            Cancel
-          </Link>
-          <button
-            type="submit"
-            disabled={isUpdating}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isUpdating ? (
-              <>
-                <span className="h-4 w-4 animate-spin" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <span className="h-4 w-4" />
-                Save Changes
-              </>
-            )}
-          </button>
-        </div>
-      </form>
+      )}
     </MainContent>
   );
 }

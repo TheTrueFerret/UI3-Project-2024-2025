@@ -1,5 +1,6 @@
 "use client";
 
+import CreateEmployeeModal from "@/components/employees/CreateEmployeeModal";
 import { EmployeeItem } from "@/components/employees/EmployeeItem";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
@@ -9,7 +10,7 @@ import { useUsers } from "@/hooks/useUsers";
 import { useState } from "react";
 
 export default function EmployeesPage() {
-  const { users, isLoading, isError } = useUsers();
+  const { users, isLoading, isError, deleteUser } = useUsers();
   const [showCreate, setShowCreate] = useState(false);
 
   if (isLoading) {
@@ -38,11 +39,15 @@ export default function EmployeesPage() {
         </div>
       </header>
 
-      <div className="flex flex-col justify-center gap-6">
-        {users?.map((e) => (
-          <EmployeeItem key={e.id} user={e} />
+      <div className="flex flex-col justify-center gap-4">
+        {users?.map((u) => (
+          <EmployeeItem key={u.id} user={u} onDelete={() => deleteUser(u.id)} />
         ))}
       </div>
+      <CreateEmployeeModal
+        isOpen={showCreate}
+        onClose={() => setShowCreate(false)}
+      />
     </MainContent>
   );
 }

@@ -62,7 +62,7 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
           icon={"icon-[material-symbols--arrow-back-rounded]"}
         />
       </header>
-      <div className="flex h-full min-h-[600px] flex-col gap-8 overflow-y-auto lg:flex-row">
+      <div className="flex h-full min-h-[600px] flex-col gap-8 lg:flex-row">
         {/* LEFT SIDE - Profile Card */}
         <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 lg:w-2/5">
           <div className="flex flex-col items-center text-center">

@@ -62,7 +62,7 @@ export function DepartmentForm({
         <input
           {...register("name")}
           aria-invalid={!!errors.name}
-          className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
+          className="mt-2 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
           placeholder="Engineering"
         />
         {errors.name ? (
@@ -79,7 +79,7 @@ export function DepartmentForm({
             type="number"
             {...register("width", { valueAsNumber: true })}
             aria-invalid={!!errors.width}
-            className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
+            className="mt-2 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
           />
           {errors.width ? (
             <p className="mt-1 text-sm text-red-600">
@@ -96,7 +96,7 @@ export function DepartmentForm({
             type="number"
             {...register("height", { valueAsNumber: true })}
             aria-invalid={!!errors.height}
-            className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
+            className="mt-2 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
           />
           {errors.height ? (
             <p className="mt-1 text-sm text-red-600">
@@ -113,7 +113,7 @@ export function DepartmentForm({
         <textarea
           {...register("description")}
           aria-invalid={!!errors.description}
-          className="mt-2 w-full resize-none rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
+          className="mt-2 w-full resize-none rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
           rows={4}
           placeholder="Short description"
         />
@@ -131,7 +131,7 @@ export function DepartmentForm({
         <input
           {...register("image")}
           aria-invalid={!!errors.image}
-          className="mt-2 w-full rounded-xl border border-neutral-100 bg-neutral-50 px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
+          className="mt-2 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:ring-neutral-200 focus:outline-none"
           placeholder="https://example.com/image.png"
         />
         {errors.image ? (

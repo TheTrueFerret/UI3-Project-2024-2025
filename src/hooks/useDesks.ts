@@ -10,7 +10,6 @@ export function useDesks(departmentId: number) {
     queryFn: () => getDesksByDepartmentId(departmentId),
   });
 
-
   const {
     mutate: mutateUpdateDesk,
     isPending: isUpdatingDesk,

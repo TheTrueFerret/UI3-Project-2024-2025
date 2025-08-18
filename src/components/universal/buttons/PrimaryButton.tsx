@@ -38,6 +38,7 @@ export function PrimaryButton({
 
   return (
     <button
+      type="submit"
       className={`flex flex-row gap-2 ${colorClasses[color]} cursor-pointer rounded-xl border-1 px-5 py-3 text-sm font-bold text-white shadow-xl transition-colors`}
       onClick={handleClick}
     >
