@@ -45,6 +45,7 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
         description: form.description.trim(),
         width: form.width,
         height: form.height,
+        image: ""
       });
 
       // Reset form and close modal on success

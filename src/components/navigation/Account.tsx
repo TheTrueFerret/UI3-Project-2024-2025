@@ -1,7 +1,7 @@
 import { useContext } from "react";
-import { AccountIcon } from "./universal/AccountIcon";
 import { SecurityContext } from "@/context/SecurityContext";
 import Link from "next/link";
+import { AccountIcon } from "../universal/AccountIcon";
 
 export function Account() {
   const { user } = useContext(SecurityContext);
@@ -22,8 +22,6 @@ export function Account() {
           </div>
         </Link>
       )}
-
-      {!user && <div className="text-sm text-gray-500">No user logged in</div>}
     </div>
   );
 }

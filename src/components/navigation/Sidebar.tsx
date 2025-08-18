@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Account } from "./Account";
 import { useContext } from "react";
 import { SecurityContext } from "@/context/SecurityContext";
+import { Account } from "./Account";
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -25,6 +24,11 @@ export function Sidebar() {
       href: "/app/employees",
       icon: "icon-[material-symbols--groups-rounded]",
     },
+    {
+      name: "Settings",
+      href: "/app/settings",
+      icon: "icon-[material-symbols--settings-rounded]",
+    },
   ];
 
   const isActive = (href: string) => {
@@ -35,7 +39,7 @@ export function Sidebar() {
   };
 
   return (
-    <nav className="flex h-full w-24 flex-col border-r border-gray-200 bg-white text-sm font-semibold sm:w-32 sm:py-4 dark:border-neutral-800 dark:bg-black">
+    <aside className="flex h-full w-20 flex-col border-r border-gray-200 bg-white text-xs sm:text-sm font-semibold sm:w-32 sm:py-4 dark:border-neutral-800 dark:bg-black">
       {/* Account Section */}
       <Account />
 
@@ -64,12 +68,6 @@ export function Sidebar() {
 
       {/* Settings Section */}
       <div className="mb-8 flex flex-col border-t border-gray-100 sm:gap-6 sm:px-4 sm:py-4 dark:border-zinc-800">
-        <Link
-          href="/app/settings"
-          className={`flex w-full items-center rounded-2xl p-3 text-gray-700 transition-colors duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300`}
-        >
-          Settings
-        </Link>
         <button
           onClick={() => logout()}
           className={`flex w-full cursor-pointer items-center rounded-2xl p-3 text-gray-700 transition-colors duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300`}
@@ -83,6 +81,6 @@ export function Sidebar() {
           Exit
         </Link>
       </div>
-    </nav>
+    </aside>
   );
 }

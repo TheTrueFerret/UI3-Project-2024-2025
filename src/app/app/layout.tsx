@@ -1,7 +1,7 @@
 "use client";
 
 import { RouteGuard } from "@/components/RouteGuard";
-import { Sidebar } from "@/components/Sidebar";
+import { Sidebar } from "@/components/navigation/Sidebar";
 import { ThemeContextProvider } from "@/context/ThemeContextProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 

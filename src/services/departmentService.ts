@@ -6,7 +6,7 @@ export async function getDepartments() {
   return departments;
 }
 
-export async function getDepartmentById(id: string) {
+export async function getDepartment(id: number) {
   const { data: department } = await axios.get<Department>(
     `/departments/${id}`,
   );
@@ -21,7 +21,7 @@ export async function createDepartment(department: Department) {
   return newDepartment;
 }
 
-export async function updateDepartment(id: string, department: Department) {
+export async function updateDepartment(id: number, department: Department) {
   const { data: updatedDepartment } = await axios.put<Department>(
     `/departments/${id}`,
     department,
@@ -29,6 +29,6 @@ export async function updateDepartment(id: string, department: Department) {
   return updatedDepartment;
 }
 
-export async function deleteDepartment(id: string) {
+export async function deleteDepartment(id: number) {
   await axios.delete(`/departments/${id}`);
 }

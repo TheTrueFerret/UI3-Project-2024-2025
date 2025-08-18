@@ -3,6 +3,7 @@
 import { SecurityContext } from "@/context/SecurityContext";
 import { usePathname, useRouter } from "next/navigation";
 import { useContext, useEffect } from "react";
+import { LoadingIcon } from "./universal/LoadingIcon";
 
 interface RouteGuardProps {
   children: React.ReactNode;
@@ -50,12 +51,7 @@ export function RouteGuard({
   // Show loading or nothing while redirecting
   if (requireAuth && !isAuthenticated()) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-500"></div>
-          <p>Checking authentication...</p>
-        </div>
-      </div>
+      <LoadingIcon />
     );
   }
 

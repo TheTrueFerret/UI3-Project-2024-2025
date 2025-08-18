@@ -1,14 +1,49 @@
 "use client";
 
-export default function DepartmentPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+import { DepartmentGrid } from "@/components/department/DepartmentGrid";
+import { ErrorCard } from "@/components/universal/ErrorCard";
+import { LoadingIcon } from "@/components/universal/LoadingIcon";
+import { MainContent } from "@/components/universal/MainContent";
+import { SecondaryButton } from "@/components/universal/SecondaryButton";
+import { SecurityContext } from "@/context/SecurityContext";
+import { useDepartment } from "@/hooks/useDepartment";
+import { useContext } from "react";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
+
+export default function DepartmentPage({ params }: { params: { id: number } }) {
+  const { hasRole } = useContext(SecurityContext);
+
+  const {
+    department,
+    isError: isErrorDepartment,
+    isLoading: isLoadingDepartment,
+  } = useDepartment(params.id);
+
+  if (isLoadingDepartment) {
+    return <LoadingIcon />;
+  }
+
+  if (isErrorDepartment || !department) {
+    return <ErrorCard />;
+  }
+
   return (
-    <div>
-      <h1>Department Page</h1>
-      <p>Department ID: {params.slug}</p>
-    </div>
+    <MainContent>
+      <div className="mx-auto w-full max-w-7xl space-y-6">
+        <header className="flex flex-row justify-between">
+          <SecondaryButton
+            name={"Back"}
+            href={`/app/departments`}
+            icon={"icon-[material-symbols--arrow-back-rounded]"}
+          />
+          <h1 className="font-bold">Editing Desks for {department.name}</h1>
+          
+        </header>
+        <DndProvider backend={HTML5Backend}>
+          <DepartmentGrid department={department} />
+        </DndProvider>
+      </div>
+    </MainContent>
   );
 }
