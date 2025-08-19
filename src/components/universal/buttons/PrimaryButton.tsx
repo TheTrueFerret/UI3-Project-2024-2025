@@ -8,6 +8,7 @@ interface PrimaryButtonProps {
   name: string;
   href?: string;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
   color?: ButtonColor;
   icon?: string;
 }
@@ -23,6 +24,7 @@ export function PrimaryButton({
   name,
   href,
   onClick,
+  type = "button",
   color = "indigo",
   icon,
 }: PrimaryButtonProps) {
@@ -31,14 +33,15 @@ export function PrimaryButton({
   function handleClick() {
     if (href) {
       router.push(href);
-    } else {
+    }
+    if (onClick) {
       onClick && onClick();
     }
   }
 
   return (
     <button
-      type="submit"
+      type={type}
       className={`flex flex-row gap-2 ${colorClasses[color]} cursor-pointer rounded-xl border-1 px-5 py-3 text-sm font-bold text-white shadow-xl transition-colors`}
       onClick={handleClick}
     >

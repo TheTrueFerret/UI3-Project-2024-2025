@@ -6,12 +6,14 @@ import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
 import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
+import { SecurityContext } from "@/context/SecurityContext";
 import { useUsers } from "@/hooks/useUsers";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 export default function EmployeesPage() {
   const { users, isLoading, isError, deleteUser } = useUsers();
   const [showCreate, setShowCreate] = useState(false);
+  const { isAdmin } = useContext(SecurityContext);
 
   if (isLoading) {
     return <LoadingIcon />;
@@ -32,10 +34,12 @@ export default function EmployeesPage() {
         </div>
 
         <div className="mt-1">
-          <PrimaryButton
-            name={"New Employee"}
-            onClick={() => setShowCreate(true)}
-          />
+          {isAdmin() && (
+            <PrimaryButton
+              name={"New Employee"}
+              onClick={() => setShowCreate(true)}
+            />
+          )}
         </div>
       </header>
 

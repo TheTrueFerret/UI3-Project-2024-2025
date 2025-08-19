@@ -1,7 +1,6 @@
 import z from "zod";
 
 export const departmentSchema = z.object({
-  id: z.number().nullable(),
   name: z
     .string()
     .min(1, "Name is required")

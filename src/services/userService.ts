@@ -1,3 +1,5 @@
+"use client";
+
 import { User } from "@/models/User";
 import axios from "axios";
 
@@ -8,12 +10,12 @@ export async function getUsers() {
   return users;
 }
 
-export async function getUser(userId: number) {
+export async function getUser(userId: string) {
   const { data: user } = await axios.get<User>(`/users/${userId}`);
   return user;
 }
 
-export async function deleteUser(userId: number) {
+export async function deleteUser(userId: string) {
   await axios.delete(`/users/${userId}`);
   return userId;
 }

@@ -6,16 +6,16 @@ import { createContext } from "react";
 export interface SecurityContextType {
   // User management
   user: User | null;
-  loginAs: (id: number) => Promise<void>;
+  loginAs: (id: string) => Promise<void>;
   logout: () => void;
 
   // Authentication & Authorization
   isAuthenticated: () => boolean;
-  hasRole: (role: string) => boolean;
+  isAdmin: () => boolean;
   getCurrentUser: () => User | null;
 
   // Additional utilities
-  isOwner: (resourceUserId: number) => boolean;
+  isOwner: (resourceUserId: string) => boolean;
   initializing: boolean;
 }
 
@@ -27,7 +27,7 @@ export const SecurityContext = createContext<SecurityContextType>({
 
   // Authentication & Authorization
   isAuthenticated: () => false,
-  hasRole: () => false,
+  isAdmin: () => false,
   getCurrentUser: () => null,
 
   // Additional utilities

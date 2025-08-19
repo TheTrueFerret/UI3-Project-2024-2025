@@ -1,5 +1,5 @@
 export interface Department {
-  id: number | null;
+  id: string;
   name: string;
   description: string;
   image: string;

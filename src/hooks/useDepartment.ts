@@ -1,10 +1,9 @@
-import { Department } from "@/models/Department";
-import { createDepartment, getDepartment, getDepartments } from "@/services/departmentService";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { de } from "zod/locales";
+"use client";
 
-export function useDepartment(departmentId: number) {
-  const queryClient = useQueryClient();
+import { getDepartment } from "@/services/departmentService";
+import { useQuery } from "@tanstack/react-query";
+
+export function useDepartment(departmentId: string) {
 
   const {
     isLoading,

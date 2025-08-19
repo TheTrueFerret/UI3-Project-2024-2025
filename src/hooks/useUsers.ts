@@ -1,3 +1,5 @@
+"use client";
+
 import { User } from "@/models/User";
 import { createUser, deleteUser, getUsers } from "@/services/userService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +26,7 @@ export function useUsers() {
         throw new Error("users data is not available.");
       }
       const newUser = await createUser(user);
-      return users.push(newUser);
+      return [...users, newUser];
     },
     onSuccess: (newUsers) => {
       queryClient.setQueryData(["users"], newUsers);
@@ -36,7 +38,7 @@ export function useUsers() {
     isPending: isDeletingUser,
     isError: isDeletingUserError,
   } = useMutation({
-    mutationFn: async (userId: number) => {
+    mutationFn: async (userId: string) => {
       if (!users) {
         throw new Error("users data is not available.");
       }

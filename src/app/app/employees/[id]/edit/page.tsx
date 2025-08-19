@@ -13,7 +13,7 @@ import { use } from "react";
 export default function EditEmployeePage({
   params,
 }: {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 }) {
   const router = useRouter();
   const resolvedParams = use(params);
@@ -54,8 +54,8 @@ export default function EditEmployeePage({
             href={`/app/employees/${resolvedParams.id}`}
             icon={"icon-[material-symbols--arrow-back-rounded]"}
           />
-          <h1 className="text-2xl font-bold text-gray-900">
-            Edit Employee: {user.firstname} {user.lastname}
+          <h1 className="text-2xl font-bold">
+            Editing Employee: {user.firstname} {user.lastname}
           </h1>
         </div>
       </header>

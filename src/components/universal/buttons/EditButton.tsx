@@ -12,7 +12,7 @@ export function EditButton({ onClick, ariaLabel }: DeleteButtonProps) {
 
   return (
     <button
-      className="pointer-events-auto cursor-pointer sm:opacity-0 rounded-xl flex flex-col justify-center bg-indigo-600 hover:bg-indigo-700 p-2 group-hover:opacity-100 transition-all duration-150"
+      className="z-20 pointer-events-auto cursor-pointer sm:opacity-0 rounded-xl flex flex-col justify-center shadow-md bg-indigo-600 hover:bg-indigo-700 p-2 group-hover:opacity-100 transition-all duration-150"
       onClick={handleClick}
       aria-label={ariaLabel || "Edit"}
     >

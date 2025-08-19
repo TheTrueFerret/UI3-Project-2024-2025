@@ -4,6 +4,6 @@ export interface Desk {
   y: number;
   width: number;
   height: number;
-  departmentId: number;
-  isOccupied: boolean;
+  departmentId: string;
+  userId?: string;
 }

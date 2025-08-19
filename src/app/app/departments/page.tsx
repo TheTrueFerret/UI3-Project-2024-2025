@@ -7,9 +7,10 @@ import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
 import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
+import { SecurityContext } from "@/context/SecurityContext";
 import { useDepartments } from "@/hooks/useDepartments";
 import { DepartmentFormData } from "@/schema/DepartmentSchema";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 export default function DepartmentsPage() {
   const { departments, isError, isLoading, deleteDepartment } =
@@ -18,6 +19,7 @@ export default function DepartmentsPage() {
   const [showEdit, setShowEdit] = useState(false);
   const [selectedDepartment, setSelectedDepartment] =
     useState<DepartmentFormData | null>(null);
+  const { isAdmin } = useContext(SecurityContext);
 
   if (isLoading) {
     return <LoadingIcon />;
@@ -38,10 +40,12 @@ export default function DepartmentsPage() {
         </div>
 
         <div className="mt-1">
-          <PrimaryButton
-            name={"Create Department"}
-            onClick={() => setShowCreate(true)}
-          />
+          {isAdmin() && (
+            <PrimaryButton
+              name={"Create Department"}
+              onClick={() => setShowCreate(true)}
+            />
+          )}
         </div>
       </header>
 
@@ -73,8 +77,8 @@ export default function DepartmentsPage() {
       <EditDepartmentModal
         isOpen={showEdit}
         onClose={() => {
-          setShowEdit(false)
-          setSelectedDepartment(null)
+          setShowEdit(false);
+          setSelectedDepartment(null);
         }}
         department={selectedDepartment ?? undefined}
       />

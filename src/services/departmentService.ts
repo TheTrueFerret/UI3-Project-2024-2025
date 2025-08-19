@@ -1,3 +1,5 @@
+"use client";
+
 import { Department } from "@/models/Department";
 import axios from "axios";
 
@@ -6,9 +8,9 @@ export async function getDepartments() {
   return departments;
 }
 
-export async function getDepartment(id: number) {
+export async function getDepartment(departmentId: string) {
   const { data: department } = await axios.get<Department>(
-    `/departments/${id}`,
+    `/departments/${departmentId}`,
   );
   return department;
 }
@@ -29,6 +31,6 @@ export async function updateDepartment(department: Department) {
   return updatedDepartment;
 }
 
-export async function deleteDepartment(id: number) {
-  await axios.delete(`/departments/${id}`);
+export async function deleteDepartment(departmentId: string) {
+  await axios.delete(`/departments/${departmentId}`);
 }

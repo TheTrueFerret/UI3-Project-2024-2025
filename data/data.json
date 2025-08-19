@@ -67,30 +67,6 @@
       "bio": "DevOps engineer ensuring smooth deployments and reliable infrastructure. Always looking for ways to automate repetitive tasks.",
       "status": "office",
       "role": "user"
-    },
-    {
-      "id": 1755550322556,
-      "firstname": "test",
-      "lastname": "test",
-      "email": "test.test@gmail.com",
-      "phoneNumber": "+3245667",
-      "bio": "test",
-      "skills": [
-        "test"
-      ],
-      "status": "office",
-      "role": "user"
-    },
-    {
-      "id": 1755551522044,
-      "firstname": "testing",
-      "lastname": "test",
-      "email": "test@gmail.com",
-      "phoneNumber": "+3245678",
-      "bio": "trtesers",
-      "skills": [],
-      "status": "office",
-      "role": "user"
     }
   ],
   "departments": [
@@ -113,20 +89,22 @@
   ],
   "desks": [
     {
-      "id": "A1",
-      "x": 7,
-      "y": 2,
-      "width": 4,
-      "height": 2,
-      "departmentId": 1
-    },
-    {
       "id": "A2",
       "x": 2,
       "y": 2,
       "width": 4,
       "height": 2,
-      "departmentId": 1
+      "departmentId": "1",
+      "userId": null
+    },
+    {
+      "id": "A1",
+      "x": 7,
+      "y": 2,
+      "width": 4,
+      "height": 2,
+      "departmentId": "1",
+      "userId": null
     }
   ]
 }

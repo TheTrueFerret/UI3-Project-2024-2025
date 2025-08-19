@@ -1,8 +1,10 @@
+"use client";
+
 import { User } from "@/models/User";
 import { getUser, updateUser } from "@/services/userService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useUser(userId: number) {
+export function useUser(userId: string) {
   const queryClient = useQueryClient();
 
   const {

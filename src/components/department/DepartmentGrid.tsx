@@ -3,30 +3,38 @@ import { DeskTile } from "./DeskTile";
 import { EmptyGridTile } from "./EmptyGridTile";
 import { Department } from "@/models/Department";
 import { Desk } from "@/models/Desk";
-import { useDesks } from "@/hooks/useDesks";
+import { UseMutateFunction } from "@tanstack/react-query";
 
 interface DepartmentGridProps {
   department: Department;
+  onSelectDesk: (desk: any) => void;
+  editMode: boolean;
+  desks: Desk[];
+  updateDesk: (UseMutateFunction<Desk[], Error, Desk, unknown>);
+  deleteDesk: (UseMutateFunction<Desk[], Error, string, unknown>);
+  createDesk: (UseMutateFunction<Desk[], Error, Desk, unknown>);
 }
 
-export function DepartmentGrid({ department }: DepartmentGridProps) {
+export function DepartmentGrid({
+  department,
+  onSelectDesk,
+  editMode,
+  desks,
+  updateDesk,
+  deleteDesk,
+  createDesk,
+}: DepartmentGridProps) {
   if (!department.id) {
     return (
       <div className="text-center text-gray-500">No department selected</div>
     );
   }
-  const {
-    desks = [],
-    isError: isErrorDesks,
-    isLoading: isLoadingDesks,
-    updateDesk,
-  } = useDesks(department.id);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tileSize, setTileSize] = useState<number | null>(null);
 
   useEffect(() => {
     const el = containerRef.current;
-    // guard: if no container or no department yet, do nothing
     if (!el || !department) return;
 
     const ro = new ResizeObserver(() => {
@@ -47,8 +55,44 @@ export function DepartmentGrid({ department }: DepartmentGridProps) {
     return () => ro.disconnect();
   }, [department?.width]);
 
-  async function handleDropDesk(deskId: string, column: number, row: number) {
-    updateDesk({ deskId, x: column, y: row });
+  async function handleDropDesk(desk: Desk, column: number, row: number) {
+    updateDesk({
+      ...desk,
+      x: column,
+      y: row,
+    });
+  }
+
+  async function handleDropNewDesk(
+    payload: {
+      id: string;
+      width?: number;
+      height?: number;
+      column: number;
+      row: number;
+    },
+    columnParam?: number,
+    rowParam?: number,
+  ) {
+    const column = columnParam ?? payload.column;
+    const row = rowParam ?? payload.row;
+    if (!createDesk) {
+      console.warn("createDesk not available from useDesks");
+      return;
+    }
+
+    try {
+      await createDesk({
+        id: Date.now().toString(),
+        x: column,
+        y: row,
+        width: payload.width ?? 1,
+        height: payload.height ?? 1,
+        departmentId: department.id,
+      });
+    } catch (err) {
+      console.error("Failed to create desk", err);
+    }
   }
 
   const gridTiles = [];
@@ -59,7 +103,10 @@ export function DepartmentGrid({ department }: DepartmentGridProps) {
           key={`${x}-${y}`}
           column={x}
           row={y}
-          onDropDesk={(deskId) => handleDropDesk(deskId, x, y)}
+          onDropDesk={(desk) => handleDropDesk(desk, x, y)}
+          onDropNewDesk={(template) =>
+            handleDropNewDesk({ ...template, column: x, row: y, id: template.id || "default-id" })
+          }
         />,
       );
     }
@@ -68,7 +115,7 @@ export function DepartmentGrid({ department }: DepartmentGridProps) {
   return (
     <div ref={containerRef} className="w-full">
       <div
-        className="grid rounded-2xl"
+        className="grid max-h-[500px] overflow-hidden overflow-y-auto"
         style={
           tileSize
             ? {
@@ -82,7 +129,13 @@ export function DepartmentGrid({ department }: DepartmentGridProps) {
       >
         {gridTiles}
         {desks.map((desk) => (
-          <DeskTile key={desk.id} desk={desk} />
+          <DeskTile
+            key={desk.id}
+            desk={desk}
+            onSelectDesk={onSelectDesk}
+            editMode={editMode}
+            onDelete={() => deleteDesk(desk.id)}
+          />
         ))}
       </div>
     </div>

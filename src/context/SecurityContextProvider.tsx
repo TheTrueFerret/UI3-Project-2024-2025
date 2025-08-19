@@ -24,7 +24,7 @@ export default function SecurityContextProvider({
         return;
       }
 
-      const id = Number(stored);
+      const id = stored;
       if (Number.isNaN(id)) {
         sessionStorage.removeItem("userId");
         setInitializing(false);
@@ -46,7 +46,7 @@ export default function SecurityContextProvider({
     restore();
   }, []);
 
-  async function loginAs(userId: number) {
+  async function loginAs(userId: string) {
     try {
       const fetchedUser = await getUser(userId);
       sessionStorage.setItem("userId", String(fetchedUser.id));
@@ -72,17 +72,16 @@ export default function SecurityContextProvider({
     return user;
   }
 
-  function hasRole(role: string) {
+  function isAdmin() {
     if (!user) return false;
 
     if (user.role) {
-      return user.role === role;
+      return user.role === "admin";
     }
-
     return false;
   }
 
-  function isOwner(resourceUserId: number) {
+  function isOwner(resourceUserId: string) {
     return user?.id === resourceUserId;
   }
 
@@ -94,7 +93,7 @@ export default function SecurityContextProvider({
 
     // Authentication & Authorization
     isAuthenticated,
-    hasRole,
+    isAdmin,
     getCurrentUser,
 
     // Additional utilities

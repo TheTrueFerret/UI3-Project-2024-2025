@@ -149,8 +149,7 @@ export function DepartmentForm({
         <SecondaryButton name={"Cancel"} onClick={onCancel} />
         <PrimaryButton
           name={isSubmitting ? `${submitLabel}...` : submitLabel}
-          // PrimaryButton should be a simple button, but if it expects onClick,
-          // it will not need it here because this is submit.
+          type="submit"
         />
       </div>
     </form>

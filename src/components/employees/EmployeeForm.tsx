@@ -73,7 +73,7 @@ export function EmployeeForm({
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
             First Name *
           </label>
           <Controller
@@ -283,7 +283,7 @@ export function EmployeeForm({
 
       <div className="flex items-center justify-end gap-4 pt-4">
         <SecondaryButton name="Cancel" onClick={onCancel} />
-        <PrimaryButton name={isSubmitting ? "Saving..." : submitLabel} />
+        <PrimaryButton name={isSubmitting ? "Saving..." : submitLabel} type="submit" />
       </div>
     </form>
   );

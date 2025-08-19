@@ -17,14 +17,8 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
     if (!createDepartment) {
       throw new Error("Create action is not available.");
     }
-
-    // Ensure id is null for new record
-    await createDepartment({
-      ...data,
-      id: null,
-    });
-
-    // close on success
+    const departmentData = { id: Date.now().toString(), ...data };
+    await createDepartment(departmentData);
     onClose();
   }
 

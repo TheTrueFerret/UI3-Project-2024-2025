@@ -4,30 +4,16 @@ import { AccountIcon } from "@/components/universal/AccountIcon";
 import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
+import { RoleBadge } from "@/components/universal/RoleBadge";
 import { StatusBadge } from "@/components/universal/StatusBadge";
 import { SecondaryButton } from "@/components/universal/buttons/SecondaryButton";
 import { useUser } from "@/hooks/useUser";
 import Link from "next/link";
 import React, { use } from "react";
 
-export default function EmployeePage({ params }: { params: Promise<{ id: number }> }) {
+export default function EmployeePage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
   const { user, isLoading, isError } = useUser(resolvedParams.id);
-
-  // Role badge component
-  function RoleBadge({ role }: { role: string }) {
-    return (
-      <span
-        className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${
-          role === "admin"
-            ? "bg-purple-100 text-purple-800"
-            : "bg-gray-100 text-gray-800"
-        }`}
-      >
-        {role === "admin" ? "👑 Admin" : "👤 User"}
-      </span>
-    );
-  }
 
   // Skills component
   function SkillsGrid({ skills }: { skills: string[] }) {
@@ -64,7 +50,7 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
       </header>
       <div className="flex h-full min-h-[600px] flex-col gap-8 lg:flex-row">
         {/* LEFT SIDE - Profile Card */}
-        <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 lg:w-2/5">
+        <div className="flex flex-col rounded-2xl border bg-white border-gray-200 dark:bg-black dark:border-zinc-800 p-6 sm:p-8 lg:w-2/5">
           <div className="flex flex-col items-center text-center">
             {/* Large Profile Image */}
             <div className="mb-6">
@@ -72,14 +58,14 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
             </div>
 
             {/* Name */}
-            <h1 className="mb-2 text-3xl font-bold text-gray-900">
+            <h1 className="mb-2 text-3xl font-bold">
               {user.firstname} {user.lastname}
             </h1>
 
             {/* Status & Role Badges */}
             <div className="mb-8 flex flex-wrap justify-center gap-3">
               <StatusBadge status={user.status} />
-              <RoleBadge role={user.role} />
+              <RoleBadge user={user} />
             </div>
 
             {/* Edit Button */}
@@ -97,14 +83,14 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
             <div className="w-full space-y-4 text-left">
               <div className="flex items-center justify-between border-b border-gray-100 py-3">
                 <span className="font-medium text-gray-600">📧 Email</span>
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold">
                   {user.email}
                 </span>
               </div>
 
               <div className="flex items-center justify-between border-b border-gray-100 py-3">
                 <span className="font-medium text-gray-600">📞 Phone</span>
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold">
                   {user.phoneNumber}
                 </span>
               </div>
@@ -113,22 +99,22 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
                 <span className="font-medium text-gray-600">
                   🆔 Employee ID
                 </span>
-                <span className="font-semibold text-gray-900">#{user.id}</span>
+                <span className="font-semibold">#{user.id}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* RIGHT SIDE - Details Card */}
-        <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 lg:w-3/5">
-          <h2 className="mb-8 text-2xl font-bold text-gray-900">
+        <div className="flex flex-col rounded-2xl border bg-white border-gray-200 dark:bg-black dark:border-zinc-800 p-6 sm:p-8 lg:w-3/5">
+          <h2 className="mb-8 text-2xl font-bold">
             Employee Details
           </h2>
 
           <div className="space-y-8">
             {/* Bio Section */}
             <div>
-              <h3 className="mb-4 flex items-center text-lg font-semibold text-gray-900">
+              <h3 className="mb-4 flex items-center text-lg font-semibold">
                 <span className="mr-3 text-xl">📝</span>
                 About
               </h3>
@@ -143,11 +129,11 @@ export default function EmployeePage({ params }: { params: Promise<{ id: number 
 
             {/* Skills Section */}
             <div>
-              <h3 className="mb-4 flex items-center text-lg font-semibold text-gray-900">
+              <h3 className="mb-4 flex items-center text-lg font-semibold">
                 <span className="mr-3 text-xl">🚀</span>
                 Skills & Expertise
               </h3>
-              <div className="rounded-xl bg-gray-50 p-6">
+              <div className="rounded-xl bg-gray-50 dark:bg-zinc-950 p-6">
                 {user.skills && user.skills.length > 0 ? (
                   <SkillsGrid skills={user.skills} />
                 ) : (

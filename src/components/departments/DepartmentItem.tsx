@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { DeleteButton } from "../universal/buttons/DeleteButton";
 import { EditButton } from "../universal/buttons/EditButton";
+import { useContext } from "react";
+import { SecurityContext } from "@/context/SecurityContext";
 
 export interface DepartmentItemProps {
   department: Department;
@@ -15,6 +17,8 @@ export function DepartmentItem({
   onEdit,
   onDelete,
 }: DepartmentItemProps) {
+  const { isAdmin } = useContext(SecurityContext);
+
   return (
     <div className="group relative">
       <Link href={`/app/departments/${department.id}`} className="block">
@@ -43,12 +47,13 @@ export function DepartmentItem({
       </Link>
 
       {/* Floating buttons (visible on hover of the whole card) */}
+
       <div className="pointer-events-none absolute top-3 right-3 z-20 flex flex-col gap-2">
-        {onEdit ? (
+        {isAdmin() && onEdit ? (
           <EditButton onClick={onEdit} ariaLabel={`Edit ${department.name}`} />
         ) : null}
 
-        {onDelete ? (
+        {isAdmin() && onDelete ? (
           <DeleteButton
             onClick={onDelete}
             ariaLabel={`Delete ${department.name}`}

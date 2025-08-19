@@ -18,16 +18,21 @@ export default function CreateEmployeeModal({ isOpen, onClose }: Props) {
   const { createUser } = useUsers();
 
   async function handleCreate(data: UserFormData) {
-    // createUserAsync should return the created user or throw on error
-    if (!createUser) throw new Error("Create action not available.");
-    const userData = { id: Date.now(), ...data };
+    if (!createUser) {
+      throw new Error("Create action not available.");
+    }
+    const userData = { id: Date.now().toString(), ...data };
     createUser(userData);
     onClose();
   }
 
   return (
     <Modal title="Create Employee" onClose={onClose}>
-      <EmployeeForm onSubmit={handleCreate} onCancel={onClose} submitLabel="Create" />
+      <EmployeeForm
+        onSubmit={handleCreate}
+        onCancel={onClose}
+        submitLabel="Create"
+      />
     </Modal>
   );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { Department } from "@/models/Department";
 import { createDepartment, deleteDepartment, getDepartments, updateDepartment } from "@/services/departmentService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +26,7 @@ export function useDepartments() {
         throw new Error("Departments data is not available.");
       }
       const newDepartment = await createDepartment(department);
-      return departments.push(newDepartment);
+      return [...departments, newDepartment];
     },
     onSuccess: (newDepartments) => {
       queryClient.setQueryData(["departments"], newDepartments);
@@ -37,7 +39,7 @@ export function useDepartments() {
     isPending: isDeletingDepartment,
     isError: isDeletingDepartmentError,
   } = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       if (!departments) {
         throw new Error("Departments data is not available.");
       }
