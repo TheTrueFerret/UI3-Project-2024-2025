@@ -1,15 +1,15 @@
-import { useContext } from "react";
-import { SecurityContext } from "@/context/SecurityContext";
 import Link from "next/link";
 import { AccountIcon } from "../universal/AccountIcon";
-import { StatusBadge } from "../universal/StatusBadge";
 import { RoleBadge } from "../universal/RoleBadge";
+import { User } from "@/models/User";
 
-export function Account() {
-  const { user } = useContext(SecurityContext);
+interface AccountProps {
+  user: User | undefined | null;
+}
 
+export function Account({ user }: AccountProps) {
   return (
-    <div className="flex w-full flex-col items-center px-2 py-6 sm:px-0">
+    <div className="flex w-full flex-col items-center">
       {user && (
         <Link
           href={`/app/employees/${user.id}`}

@@ -8,6 +8,7 @@ interface DeskTileProps {
   onSelectDesk: (desk: any) => void;
   onDelete?: () => void;
   editMode: boolean;
+  selected: boolean;
 }
 
 export function DeskTile({
@@ -15,6 +16,7 @@ export function DeskTile({
   onSelectDesk,
   onDelete,
   editMode,
+  selected,
 }: DeskTileProps) {
   const [{ opacity }, dragRef] = useDrag(
     () => ({
@@ -28,13 +30,17 @@ export function DeskTile({
     [desk, editMode],
   );
 
+  const isOccupied = Boolean((desk as any).userId);
+
   return (
     <div
-      ref={dragRef}
+      ref={dragRef} // every ref gives an error for react dnd.. can't figure out why
       onClick={() => onSelectDesk?.(desk)}
       className={
-        "group relative box-border flex h-full w-full flex-col items-center justify-center border bg-white p-2 text-sm font-medium transition-colors dark:bg-black " +
-        (editMode ? "cursor-grab" : "cursor-pointer")
+        "group relative flex h-full w-full flex-col items-center justify-center border bg-white  p-2 text-sm font-medium transition-colors dark:bg-black " +
+        (editMode ? "cursor-grab" : "cursor-pointer") + 
+        (selected ? " border-rose-600 bg-rose-100 dark:bg-rose-950 dark:hover:bg-rose-900 " : " hover:bg-gray-200 dark:hover:bg-zinc-900 ") +
+        (isOccupied ? " border-indigo-600 bg-indigo-100 dark:bg-indigo-950 " : "")
       }
       style={{
         gridColumn: `${desk.x} / span ${desk.width}`,
@@ -42,15 +48,20 @@ export function DeskTile({
         opacity,
       }}
       role="group"
-      aria-label={desk.id}
-      title={desk.id}
+      aria-label={desk.identification}
+      title={desk.identification}
     >
-      <div className="w-full truncate text-center text-sm">{desk.id}</div>
+      <div className="w-full truncate text-center text-sm">{desk.identification}</div>
 
-      {/* TODO small status badge */}
+      {isOccupied ? (
+        <div className="pointer-events-none absolute top-2 left-2 z-20 rounded-full bg-indigo-600/90 px-2 py-0.5 text-xs font-semibold text-white">
+          Occupied
+        </div>
+      ) : null}
+
       <div className="pointer-events-none absolute top-3 right-3 z-20 flex flex-col gap-2">
         {editMode && onDelete ? (
-          <DeleteButton onClick={onDelete} ariaLabel={`Delete ${desk.id}`} />
+          <DeleteButton onClick={onDelete} ariaLabel={`Delete ${desk.identification}`} />
         ) : null}
       </div>
     </div>

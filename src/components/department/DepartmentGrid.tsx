@@ -13,6 +13,7 @@ interface DepartmentGridProps {
   updateDesk: (UseMutateFunction<Desk[], Error, Desk, unknown>);
   deleteDesk: (UseMutateFunction<Desk[], Error, string, unknown>);
   createDesk: (UseMutateFunction<Desk[], Error, Desk, unknown>);
+  selectedDesk: Desk | null;
 }
 
 export function DepartmentGrid({
@@ -23,6 +24,7 @@ export function DepartmentGrid({
   updateDesk,
   deleteDesk,
   createDesk,
+  selectedDesk
 }: DepartmentGridProps) {
   if (!department.id) {
     return (
@@ -65,7 +67,7 @@ export function DepartmentGrid({
 
   async function handleDropNewDesk(
     payload: {
-      id: string;
+      identification: string;
       width?: number;
       height?: number;
       column: number;
@@ -84,11 +86,13 @@ export function DepartmentGrid({
     try {
       await createDesk({
         id: Date.now().toString(),
+        identification: payload.identification,
         x: column,
         y: row,
         width: payload.width ?? 1,
         height: payload.height ?? 1,
         departmentId: department.id,
+        userId: null
       });
     } catch (err) {
       console.error("Failed to create desk", err);
@@ -105,7 +109,7 @@ export function DepartmentGrid({
           row={y}
           onDropDesk={(desk) => handleDropDesk(desk, x, y)}
           onDropNewDesk={(template) =>
-            handleDropNewDesk({ ...template, column: x, row: y, id: template.id || "default-id" })
+            handleDropNewDesk({ ...template, column: x, row: y, identification: template.id || "default-id" })
           }
         />,
       );
@@ -135,6 +139,7 @@ export function DepartmentGrid({
             onSelectDesk={onSelectDesk}
             editMode={editMode}
             onDelete={() => deleteDesk(desk.id)}
+            selected={desk.id === selectedDesk?.id}
           />
         ))}
       </div>

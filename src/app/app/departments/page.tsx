@@ -57,7 +57,6 @@ export default function DepartmentsPage() {
             onEdit={() => {
               // store selected department then open the edit modal
               setSelectedDepartment({
-                id: d.id ?? null,
                 name: d.name,
                 description: d.description,
                 image: d.image ?? "",

@@ -15,7 +15,8 @@
       ],
       "bio": "Full-stack developer with 10000 years of experience building modern web applications. Passionate about clean code and user experience.",
       "status": "remote",
-      "role": "admin"
+      "role": "admin",
+      "deskId": "1"
     },
     {
       "id": "2",
@@ -32,7 +33,8 @@
       ],
       "bio": "Backend engineer focused on scalable systems and database optimization. Coffee enthusiast and amateur photographer.",
       "status": "remote",
-      "role": "user"
+      "role": "user",
+      "deskId": null
     },
     {
       "id": "3",
@@ -89,8 +91,19 @@
   ],
   "desks": [
     {
-      "id": "A2",
+      "id": "1",
+      "identification": "A1",
       "x": 2,
+      "y": 2,
+      "width": 4,
+      "height": 2,
+      "departmentId": "1",
+      "userId": "1"
+    },
+    {
+      "id": "2",
+      "identification": "A3",
+      "x": 12,
       "y": 2,
       "width": 4,
       "height": 2,
@@ -98,13 +111,14 @@
       "userId": null
     },
     {
-      "id": "A1",
+      "id": "1755643942035",
       "x": 7,
       "y": 2,
       "width": 4,
       "height": 2,
       "departmentId": "1",
-      "userId": null
+      "userId": null,
+      "identification": "A2"
     }
   ]
 }

@@ -22,7 +22,7 @@ export function DepartmentItem({
   return (
     <div className="group relative">
       <Link href={`/app/departments/${department.id}`} className="block">
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-150 hover:scale-105 hover:shadow-lg dark:border-zinc-800 dark:bg-black">
+        <div className="rounded-2xl border border-gray-200 bg-white hover:bg-gray-200 p-6 shadow-sm transition-all duration-150 hover:shadow-lg dark:border-zinc-800 dark:bg-black dark:hover:bg-zinc-900">
           <div className="flex items-start space-x-4">
             <div className="min-w-0 flex-1">
               <div className="h-48 w-full overflow-hidden rounded-xl">

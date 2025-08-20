@@ -39,6 +39,7 @@ export default function EditEmployeePage({
       ...user,
       ...data,
       id: resolvedParams.id,
+      deskId: user?.deskId ?? null 
     };
 
     await updateUserAsync(updatedUser);

@@ -9,6 +9,7 @@ export interface User {
   bio: string;
   status: Status;
   role: Role;
+  deskId: string | null;
 }
 
 export type Status = "office" | "remote" | "vacation" | "sick";

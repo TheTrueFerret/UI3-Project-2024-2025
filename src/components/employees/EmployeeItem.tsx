@@ -17,7 +17,7 @@ export function EmployeeItem({ user, onDelete }: EmployeeItemProps) {
   return (
     <div className="group relative">
       <Link href={`/app/employees/${user.id}`} className="block">
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-150 hover:shadow-lg sm:pr-16 dark:border-zinc-800 dark:bg-black">
+        <div className="rounded-2xl border border-gray-200 bg-white hover:bg-gray-200 p-6 shadow-sm transition-all duration-150 hover:shadow-lg sm:pr-16 dark:border-zinc-800 dark:bg-black dark:hover:bg-zinc-900">
           <div className="flex items-center gap-4 sm:gap-6">
             <div className="flex-shrink-0">
               <AccountIcon user={user} />

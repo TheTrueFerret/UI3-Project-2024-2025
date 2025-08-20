@@ -4,6 +4,10 @@
 import { Desk } from "@/models/Desk";
 import axios from "axios";
 
+export async function getDeskById(deskId: string) {
+  const { data: desk } = await axios.get<Desk>(`/desks/${deskId}`);
+  return desk;
+}
 
 export async function getDesksByDepartmentId(departmentId: string) {
   const { data: desks } = await axios.get<Desk[]>(`/desks?departmentId=${departmentId}`);

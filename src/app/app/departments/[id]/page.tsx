@@ -10,7 +10,10 @@ import { ToggleButton } from "@/components/universal/buttons/ToggleButton";
 import { SecurityContext } from "@/context/SecurityContext";
 import { useDepartment } from "@/hooks/useDepartment";
 import { useDesks } from "@/hooks/useDesks";
+import { useUsers } from "@/hooks/useUsers";
 import { Desk } from "@/models/Desk";
+import { User } from "@/models/User";
+import { useSearchParams } from "next/navigation";
 import { use, useContext, useEffect, useState } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
@@ -21,8 +24,11 @@ export default function DepartmentPage({
   params: Promise<{ id: string }>;
 }) {
   const resolvedParams = use(params);
+  const searchParams = useSearchParams();
+  const highlightDeskId = searchParams.get("highlightDesk");
   const [editMode, setEditMode] = useState<boolean>(false);
   const { user, isAdmin } = useContext(SecurityContext);
+  const { users, updateUser } = useUsers();
   const [selectedDesk, setSelectedDesk] = useState<any | null>(null);
 
   const {
@@ -35,21 +41,24 @@ export default function DepartmentPage({
     desks = [],
     updateDesk,
     deleteDesk,
-    createDesk
+    createDesk,
   } = useDesks(resolvedParams.id);
+
+  useEffect(() => {
+  if (!desks || desks.length === 0) return;
+  if (!highlightDeskId) return;
+
+  const deskToHighlight = desks.find((desk) => desk.id === highlightDeskId);
+  if (deskToHighlight) {
+    setSelectedDesk(deskToHighlight);
+  }
+}, [desks, highlightDeskId]);
 
   // To make sure the SelectedDesk is actually not having the wrong position and data!!!
   useEffect(() => {
     setSelectedDesk(null);
   }, [editMode]);
 
-  if (isLoadingDepartment) {
-    return <LoadingIcon />;
-  }
-
-  if (isErrorDepartment || !department) {
-    return <ErrorCard />;
-  }
 
   async function handleAssignToDesk(desk: Desk) {
     if (!user) {
@@ -67,8 +76,20 @@ export default function DepartmentPage({
       userId: user.id as any,
     };
 
+    const toUpdateUser: User | undefined = users?.find((u) => u.id === user.id);
+    if (!toUpdateUser) {
+      console.warn("User not found in users list");
+      return;
+    }
+
+    const updatedUser: User = {
+      ...toUpdateUser,
+      deskId: updatedDesk.id,
+    }
+
     try {
       await updateDesk(updatedDesk);
+      await updateUser(updatedUser);
       setSelectedDesk(updatedDesk);
     } catch (err) {
       console.error("updateDesk failed", err);
@@ -91,26 +112,74 @@ export default function DepartmentPage({
       userId: null as any,
     };
 
+
+    const toUpdateUser: User | undefined = users?.find((u) => u.id === user?.id);
+    if (!toUpdateUser) {
+      console.warn("User not found in users list");
+      return;
+    }
+
+    const updatedUser: User = {
+      ...toUpdateUser,
+      deskId: null,
+    }
+
     try {
       await updateDesk(updatedDesk);
+      await updateUser(updatedUser);
       setSelectedDesk(updatedDesk);
     } catch (err) {
       console.error("updateDesk unassign failed", err);
     }
   }
 
+
+  // Save edits for a selected desk
+  async function handleSaveEdit(
+    identification: string,
+    widthSize: number,
+    heightSize: number,
+  ) {
+    if (!selectedDesk) return;
+
+    const updated: Desk = {
+      ...selectedDesk,
+      identification: identification,
+      width: widthSize,
+      height: heightSize,
+    };
+
+    try {
+      await updateDesk(updated);
+      setSelectedDesk(updated);
+    } catch (err) {
+      console.error("Failed to update desk", err);
+    }
+  }
+
+
+  if (isLoadingDepartment) {
+    return <LoadingIcon />;
+  }
+
+  if (isErrorDepartment || !department) {
+    return <ErrorCard />;
+  }
+
   return (
     <MainContent>
       <div className="mx-auto w-full max-w-7xl space-y-6">
-        <header className="flex flex-row justify-between">
-          <SecondaryButton
-            name={"Back"}
-            href={`/app/departments`}
-            icon={"icon-[material-symbols--arrow-back-rounded]"}
-          />
-          <h1 className="text-2xl font-bold">
-            {editMode ? "Editing" : "Viewing"} Desks for {department.name}
-          </h1>
+        <header className="flex flex-col justify-between gap-4 sm:flex-row">
+          <div className="flex w-full flex-row items-center justify-between sm:pr-64">
+            <SecondaryButton
+              name={"Back"}
+              href={`/app/departments`}
+              icon={"icon-[material-symbols--arrow-back-rounded]"}
+            />
+            <h1 className="text-md font-bold sm:text-2xl">
+              {editMode ? "Editing" : "Viewing"} Desks for {department.name}
+            </h1>
+          </div>
           {isAdmin() ? (
             <ToggleButton
               checked={editMode}
@@ -130,7 +199,8 @@ export default function DepartmentPage({
             updateDesk={updateDesk}
             deleteDesk={deleteDesk}
             createDesk={createDesk}
-            />
+            selectedDesk={selectedDesk}
+          />
           <BottomBar
             editMode={editMode}
             selectedDesk={selectedDesk}
@@ -139,7 +209,8 @@ export default function DepartmentPage({
             isAdmin={isAdmin()}
             onAssignToDesk={handleAssignToDesk}
             onUnassignDesk={handleUnassignDesk}
-            />
+            handleSaveEdit={handleSaveEdit}
+          />
         </DndProvider>
       </div>
     </MainContent>

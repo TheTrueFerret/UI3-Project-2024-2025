@@ -13,7 +13,7 @@ export default function LoginPage() {
   const { loginAs } = useContext(SecurityContext);
   const { users, isLoading, isError } = useUsers();
 
-  const handleLogin = async (userId: number) => {
+  const handleLogin = async (userId: string) => {
     await loginAs(userId);
     router.push("/app");
   };

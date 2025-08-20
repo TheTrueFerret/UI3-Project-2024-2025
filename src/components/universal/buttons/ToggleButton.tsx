@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 interface ToggleButtonProps {
-  checked?: boolean; // controlled
-  defaultChecked?: boolean; // uncontrolled
+  checked?: boolean;
+  defaultChecked?: boolean;
   onChange?: (next: boolean) => void;
-  labels?: [string, string]; // [offLabel, onLabel]
+  labels?: [string, string];
 }
 
 export function ToggleButton({
@@ -53,7 +53,7 @@ export function ToggleButton({
             e.stopPropagation();
             setVal(false);
           }}
-          className={`flex w-20 items-center justify-center rounded-2xl
+          className={`flex w-full sm:w-20 items-center justify-center rounded-2xl
                       px-4 py-1.5 font-semibold leading-none transition-colors cursor-pointer
                       ${current ? "text-gray-700" : "text-white"}`}
         >
@@ -66,7 +66,7 @@ export function ToggleButton({
             e.stopPropagation();
             setVal(true);
           }}
-          className={`flex w-20 items-center justify-center rounded-2xl
+          className={`flex w-full sm:w-20 items-center justify-center rounded-2xl
                       px-4 py-1.5 font-semibold leading-none transition-colors cursor-pointer
                       ${current ? "text-white" : "text-gray-700"}`}
         >

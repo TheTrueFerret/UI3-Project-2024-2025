@@ -65,7 +65,7 @@ export function useDesks(departmentId: string) {
         throw new Error("desks data is not available.");
       }
       const createdDesk = await createDesk(newDesk);
-      return desks.map((d) => (d.id === createdDesk.id ? createdDesk : d));
+      return [...desks, createdDesk];
     },
     onSuccess: (updatedDesks) => {
       queryClient.setQueryData(["desks", departmentId], updatedDesks);

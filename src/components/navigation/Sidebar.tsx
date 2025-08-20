@@ -2,12 +2,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useContext, useState } from "react";
 import { SecurityContext } from "@/context/SecurityContext";
-import { Account } from "./Account";
+import { Account } from "../universal/Account";
 
 export function Sidebar() {
   const pathname = usePathname();
   const { logout } = useContext(SecurityContext);
   const [isOpen, setIsOpen] = useState(false);
+  const { user } = useContext(SecurityContext);
 
   const navigationItems = [
     {
@@ -68,13 +69,13 @@ export function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-full w-64 transform flex-col border-r border-gray-200 bg-white text-xs font-semibold transition-transform duration-200 ease-in-out sm:static sm:w-32 sm:translate-x-0 sm:py-4 sm:text-sm dark:border-neutral-800 dark:bg-black ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-full w-64 transform flex-col border-r border-gray-200 bg-white text-xs font-semibold transition-transform duration-200 ease-in-out sm:static sm:w-32 sm:translate-x-0 sm:py-4 sm:text-sm dark:border-neutral-800 dark:bg-black overflow-hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
         }`}
       >
         {/* Account Section */}
         <div className="flex items-center justify-between px-3 py-3 sm:px-4 sm:py-2">
-          <Account />
+          <Account user={user} />
           {/* Close button inside sidebar (mobile only) */}
           <button
             onClick={() => setIsOpen(false)}

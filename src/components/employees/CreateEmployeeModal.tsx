@@ -2,7 +2,6 @@
 
 import React from "react";
 import { Modal } from "@/components/universal/Modal";
-import { useUser } from "@/hooks/useUser";
 import { UserFormData } from "@/schema/UserSchema";
 import { EmployeeForm } from "./EmployeeForm";
 import { useUsers } from "@/hooks/useUsers";
