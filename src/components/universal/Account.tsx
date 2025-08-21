@@ -9,7 +9,7 @@ interface AccountProps {
 
 export function Account({ user }: AccountProps) {
   return (
-    <div className="flex w-full flex-col items-center">
+    <div className="flex w-full flex-col items-center px-2 sm:px-0">
       {user && (
         <Link
           href={`/app/employees/${user.id}`}
@@ -24,6 +24,7 @@ export function Account({ user }: AccountProps) {
               {user.firstname} {user.lastname}
             </h2>
           </div>
+
           <div className="flex-shrink-0 min-w-0 truncate">
             <RoleBadge user={user} />
           </div>

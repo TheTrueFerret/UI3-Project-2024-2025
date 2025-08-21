@@ -9,17 +9,26 @@ import { MainContent } from "@/components/universal/MainContent";
 import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 import { SecurityContext } from "@/context/SecurityContext";
 import { useDepartments } from "@/hooks/useDepartments";
+import { useDesks } from "@/hooks/useDesks";
+import { useUsers } from "@/hooks/useUsers";
 import { DepartmentFormData } from "@/schema/DepartmentSchema";
 import { useContext, useState } from "react";
 
 export default function DepartmentsPage() {
   const { departments, isError, isLoading, deleteDepartment } =
     useDepartments();
+
+  const { deleteDesks } = useDesks();
+  const { unassignUsers } = useUsers();
+
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
+
   const [selectedDepartment, setSelectedDepartment] =
     useState<DepartmentFormData | null>(null);
+
   const { isAdmin } = useContext(SecurityContext);
+
 
   if (isLoading) {
     return <LoadingIcon />;
@@ -29,6 +38,21 @@ export default function DepartmentsPage() {
     return <ErrorCard />;
   }
 
+
+  async function handleDelete(departmentId: string) {
+    try {
+      const deletedDeskIds: string[] = await deleteDesks(departmentId);
+
+      await unassignUsers(deletedDeskIds);
+
+      await deleteDepartment(departmentId);
+    } catch (error) {
+      console.error("Failed to delete department:", error);
+      return <ErrorCard />;
+    }
+  }
+
+  
   return (
     <MainContent>
       <header className="mb-6 flex w-full flex-row justify-between">
@@ -65,7 +89,7 @@ export default function DepartmentsPage() {
               });
               setShowEdit(true);
             }}
-            onDelete={() => deleteDepartment(d.id ?? 0)}
+            onDelete={() => handleDelete(d.id ?? 0)}
           />
         ))}
       </div>

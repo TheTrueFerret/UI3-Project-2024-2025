@@ -84,24 +84,27 @@ export default function EmployeesPage() {
 
       {/* Filter area */}
       <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-zinc-800 dark:bg-black">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-          <div className="flex-1">
+        <div className="flex flex-col justify-start gap-3 sm:flex-row sm:items-start sm:gap-4">
+          <div className="flex flex-1 flex-col">
             <NameFilter nameFilter={nameFilter} setNameFilter={setNameFilter} />
           </div>
 
-          <div className="flex-1">
+          <div className="flex flex-1 flex-col">
             <SkillFilter skills={selectedSkills} onChange={setSelectedSkills} />
           </div>
 
-          <div className="flex flex-row items-center gap-2">
-            <SecondaryButton
-              onClick={() => {
-                setNameFilter("");
-                setSelectedSkills([]);
-              }}
-              name="Clear Filters"
-            />
-            <div className="text-sm text-neutral-600">
+          <div className="flex flex-row items-center justify-center gap-2 self-center">
+            <div className="flex h-11 items-center">
+              <SecondaryButton
+                onClick={() => {
+                  setNameFilter("");
+                  setSelectedSkills([]);
+                }}
+                name="Clear Filters"
+              />
+            </div>
+
+            <div className="flex justify-center text-sm text-neutral-600">
               {filteredUsers.length} shown
             </div>
           </div>

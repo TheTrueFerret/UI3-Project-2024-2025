@@ -9,8 +9,13 @@ export async function getDeskById(deskId: string) {
   return desk;
 }
 
-export async function getDesksByDepartmentId(departmentId: string) {
-  const { data: desks } = await axios.get<Desk[]>(`/desks?departmentId=${departmentId}`);
+export async function getDesks(
+  departmentId: string | null
+): Promise<Desk[]> {
+  const url = departmentId
+    ? `/desks?departmentId=${departmentId}`
+    : "/desks";
+  const { data: desks } = await axios.get<Desk[]>(url);
   return desks;
 }
 
@@ -26,4 +31,18 @@ export async function createDesk(desk: Desk) {
 
 export async function deleteDesk(deskId: string) {
   await axios.delete(`/desks/${deskId}`);
+}
+
+export async function bulkDeleteDesks(deskIds: string[]) {
+  await Promise.all(deskIds.map((id) => axios.delete(`/desks/${id}`)));
+  return deskIds;
+}
+
+export async function bulkUpdateDesks(deskUpdates: Desk[]) {
+  const updated = await Promise.all(
+    deskUpdates.map((d) =>
+      axios.put<Desk>(`/desks/${d.id}`, d).then((r) => r.data)
+    )
+  );
+  return updated;
 }

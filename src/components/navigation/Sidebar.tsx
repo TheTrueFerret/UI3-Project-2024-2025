@@ -54,7 +54,6 @@ export function Sidebar() {
           <span className="icon-[material-symbols--close-rounded] h-10 w-10" />
         ) : (
           <span className="icon-[material-symbols--dehaze-rounded] h-10 w-10" />
-
         )}
       </button>
 
@@ -69,7 +68,7 @@ export function Sidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-full w-64 transform flex-col border-r border-gray-200 bg-white text-xs font-semibold transition-transform duration-200 ease-in-out sm:static sm:w-32 sm:translate-x-0 sm:py-4 sm:text-sm dark:border-neutral-800 dark:bg-black overflow-hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-full w-64 transform flex-col border-r border-gray-200 bg-white text-xs font-semibold transition-transform duration-200 ease-in-out sm:static sm:w-32 sm:translate-x-0 sm:py-4 sm:text-sm dark:border-neutral-800 dark:bg-black ${
           isOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"
         }`}
       >
@@ -82,7 +81,7 @@ export function Sidebar() {
             className="inline-flex items-center justify-center rounded-2xl p-2 text-gray-700 hover:bg-gray-100 sm:hidden dark:text-gray-300 dark:hover:bg-zinc-900"
             aria-label="Close menu"
           >
-          <span className="icon-[material-symbols--close-rounded] h-10 w-10" />
+            <span className="icon-[material-symbols--close-rounded] h-10 w-10" />
           </button>
         </div>
 

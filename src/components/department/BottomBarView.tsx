@@ -2,6 +2,9 @@ import { Desk } from "@/models/Desk";
 import { User } from "@/models/User";
 import { Account } from "../universal/Account";
 import { useUser } from "@/hooks/useUser";
+import { PrimaryButton } from "../universal/buttons/PrimaryButton";
+import { ToggleButton } from "../universal/buttons/ToggleButton";
+import { SecondaryButton } from "../universal/buttons/SecondaryButton";
 
 interface BottomBarViewProps {
   editMode: boolean;
@@ -11,6 +14,8 @@ interface BottomBarViewProps {
   isAdmin: boolean;
   onAssignToDesk: (desk: Desk) => Promise<void> | void;
   onUnassignDesk: (desk: Desk) => Promise<void> | void;
+  onEmptyDesks: () => Promise<void> | void;
+  onToggleDeskPermanent: (desk: Desk, isPermanent: boolean) => void;
 }
 
 export function BottomBarView({
@@ -21,10 +26,11 @@ export function BottomBarView({
   isAdmin,
   onAssignToDesk,
   onUnassignDesk,
+  onEmptyDesks,
+  onToggleDeskPermanent,
 }: BottomBarViewProps) {
-
   const { user } = useUser(selectedDesk?.userId ?? "");
-  
+
   const occupied = Boolean(selectedDesk?.userId);
 
   return (
@@ -50,36 +56,47 @@ export function BottomBarView({
           </div>
 
           <div className="mt-auto flex gap-3 pt-4">
-            <button
-              onClick={() => onClearSelection?.()}
-              className="rounded-md border px-4 py-2"
-            >
-              Deselect
-            </button>
-
+            <SecondaryButton name="Deselect" onClick={onClearSelection} />
             {!selectedDesk?.userId ? (
-              <button
+              <PrimaryButton
+                name={"Assign to me"}
                 onClick={() => onAssignToDesk?.(selectedDesk)}
-                className="rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700"
-              >
-                Assign to me
-              </button>
+              />
             ) : selectedDesk?.userId == currentUser?.id || isAdmin ? (
-              <button
+              <PrimaryButton
+                name={"Unassign"}
                 onClick={() => onUnassignDesk?.(selectedDesk)}
-                className="rounded-md bg-red-600 px-4 py-2 text-white hover:bg-red-700"
-              >
-                Unassign
-              </button>
+                color="rose"
+              />
             ) : null}
           </div>
         </div>
       ) : (
-        <div className="flex w-full items-center justify-center text-gray-500">
-          Click a desk in the grid to see details here.
+        <div className="flex flex-row w-full justify-evenly">
+          {isAdmin && (
+            <div className="w-full pt-2">
+              <PrimaryButton name={"Empty all desks"} onClick={onEmptyDesks} />
+            </div>
+          )}
+          <div className="flex w-full items-center justify-center text-gray-500">
+            Click a desk in the grid to see details here.
+          </div>
         </div>
       )}
       {user !== undefined && user.id && !editMode && <Account user={user} />}
+      {/* Admin: Toggle desk permanent status */}
+      {isAdmin && selectedDesk && (
+        <div className="flex flex-col gap-2">
+          <div className="text-xs text-gray-400">Desk Status</div>
+          <ToggleButton
+            checked={selectedDesk.isPermanent}
+            onChange={(isPermanent) =>
+              onToggleDeskPermanent(selectedDesk, isPermanent)
+            }
+            labels={["TEMP", "Permanent"]}
+          />
+        </div>
+      )}
     </div>
   );
 }

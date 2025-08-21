@@ -6,11 +6,11 @@ interface EmptyGridTileProps {
   column: number;
   row: number;
   onDropDesk: (desk: Desk) => void;
-  onDropNewDesk?: (payload: {
-    id?: string;
-    label?: string;
-    width?: number;
-    height?: number;
+  onDropNewDesk: (payload: {
+    identification: string;
+    label: string;
+    width: number;
+    height: number;
     column: number;
     row: number;
   }) => void;
@@ -31,7 +31,7 @@ export function EmptyGridTile({ column, row, onDropDesk, onDropNewDesk }: EmptyG
         if (monitor.getItemType() === DragType.DESK_TEMPLATE || item?.width) {
           const template = item;
           onDropNewDesk?.({
-            id: template.id,
+            identification: template.identification,
             label: template.label,
             width: template.width,
             height: template.height,

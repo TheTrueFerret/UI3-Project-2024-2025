@@ -68,8 +68,8 @@ export function DepartmentGrid({
   async function handleDropNewDesk(
     payload: {
       identification: string;
-      width?: number;
-      height?: number;
+      width: number;
+      height: number;
       column: number;
       row: number;
     },
@@ -92,7 +92,8 @@ export function DepartmentGrid({
         width: payload.width ?? 1,
         height: payload.height ?? 1,
         departmentId: department.id,
-        userId: null
+        userId: null,
+        isPermanent: false
       });
     } catch (err) {
       console.error("Failed to create desk", err);
@@ -109,7 +110,7 @@ export function DepartmentGrid({
           row={y}
           onDropDesk={(desk) => handleDropDesk(desk, x, y)}
           onDropNewDesk={(template) =>
-            handleDropNewDesk({ ...template, column: x, row: y, identification: template.id || "default-id" })
+            handleDropNewDesk({ ...template, column: x, row: y, identification: template.identification || "default-id" })
           }
         />,
       );

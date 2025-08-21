@@ -7,11 +7,16 @@ export const departmentSchema = z.object({
     .max(100, "Name must be less than 100 characters"),
   description: z
     .string()
-    .min(1, "Description is required")
-    .max(1000, "Description must be less than 1000 characters"),
-  image: z.string().min(1, "Image path/URL is required"),
-  width: z.number().int().nonnegative(),
-  height: z.number().int().nonnegative(),
+    .max(500, "Description must be less than 500 characters"),
+  image: z.string().nonempty("Image URL/Path is required"),
+  width: z
+    .number("Width must be a number")
+    .int("Width must be an integer")
+    .positive("Width must be greater than 0"),
+  height: z
+    .number("Height must be a number")
+    .int("Height must be an integer")
+    .positive("Height must be greater than 0"),
 });
 
 export type DepartmentFormData = z.infer<typeof departmentSchema>;

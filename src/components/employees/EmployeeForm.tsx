@@ -38,6 +38,7 @@ export function EmployeeForm({
       role: "user",
       skills: [],
       status: "office",
+      profilePicture: "",
     },
   });
 
@@ -59,7 +60,7 @@ export function EmployeeForm({
     const current = getValues("skills") || [];
     setValue(
       "skills",
-      current.filter((s: string) => s !== skillToRemove)
+      current.filter((s: string) => s !== skillToRemove),
     );
   };
 
@@ -68,13 +69,11 @@ export function EmployeeForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(submit)}
-    >
+    <form onSubmit={handleSubmit(submit)}>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
-            First Name *
+            First Name <span className="text-rose-600">*</span>
           </label>
           <Controller
             control={control}
@@ -83,8 +82,10 @@ export function EmployeeForm({
               <input
                 {...field}
                 type="text"
-                className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                  errors.firstname ? "border-red-500" : "border-gray-300"
+                className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                  errors.firstname
+                    ? "border-red-500"
+                    : "border-gray-300 dark:border-zinc-600"
                 }`}
                 placeholder="Enter first name"
               />
@@ -98,8 +99,8 @@ export function EmployeeForm({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
-            Last Name *
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
+            Last Name <span className="text-rose-600">*</span>
           </label>
           <Controller
             control={control}
@@ -108,8 +109,10 @@ export function EmployeeForm({
               <input
                 {...field}
                 type="text"
-                className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                  errors.lastname ? "border-red-500" : "border-gray-300"
+                className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                  errors.lastname
+                    ? "border-red-500"
+                    : "border-gray-300 dark:border-zinc-600"
                 }`}
                 placeholder="Enter last name"
               />
@@ -123,8 +126,8 @@ export function EmployeeForm({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
-            Email Address *
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
+            Email Address <span className="text-rose-600">*</span>
           </label>
           <Controller
             control={control}
@@ -133,8 +136,10 @@ export function EmployeeForm({
               <input
                 {...field}
                 type="email"
-                className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                  errors.email ? "border-red-500" : "border-gray-300"
+                className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                  errors.email
+                    ? "border-red-500"
+                    : "border-gray-300 dark:border-zinc-600"
                 }`}
                 placeholder="Enter email address"
               />
@@ -148,8 +153,8 @@ export function EmployeeForm({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
-            Phone Number *
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
+            Phone Number
           </label>
           <Controller
             control={control}
@@ -158,8 +163,10 @@ export function EmployeeForm({
               <input
                 {...field}
                 type="tel"
-                className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                  errors.phoneNumber ? "border-red-500" : "border-gray-300"
+                className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                  errors.phoneNumber
+                    ? "border-red-500"
+                    : "border-gray-300 dark:border-zinc-600"
                 }`}
                 placeholder="Enter phone number"
               />
@@ -173,7 +180,7 @@ export function EmployeeForm({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
             Status
           </label>
           <Controller
@@ -182,7 +189,7 @@ export function EmployeeForm({
             render={({ field }) => (
               <select
                 {...field}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
               >
                 <option value="office">In Office</option>
                 <option value="remote">Remote</option>
@@ -194,7 +201,7 @@ export function EmployeeForm({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
             Role
           </label>
           <Controller
@@ -203,7 +210,7 @@ export function EmployeeForm({
             render={({ field }) => (
               <select
                 {...field}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
               >
                 <option value="user">User</option>
                 <option value="admin">Admin</option>
@@ -214,7 +221,29 @@ export function EmployeeForm({
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
+          Profile Picture
+        </label>
+        <Controller
+          control={control}
+          name="profilePicture"
+          render={({ field }) => (
+            <input
+              {...field}
+              type="text"
+              className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                errors.profilePicture
+                  ? "border-red-500"
+                  : "border-gray-300 dark:border-zinc-600"
+              }`}
+              placeholder="https://example.com/profile.jpg"
+            />
+          )}
+        />
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
           Bio
         </label>
         <Controller
@@ -224,21 +253,27 @@ export function EmployeeForm({
             <textarea
               {...field}
               rows={4}
-              className={`w-full rounded-lg border px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 ${
-                errors.bio ? "border-red-500" : "border-gray-300"
+              className={`w-full appearance-none rounded-xl border-2 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none ${
+                errors.bio
+                  ? "border-red-500"
+                  : "border-gray-300 dark:border-zinc-600"
               }`}
               placeholder="Enter employee bio..."
             />
           )}
         />
         {errors.bio && (
-          <p className="mt-1 text-sm text-red-500">{String(errors.bio.message)}</p>
+          <p className="mt-1 text-sm text-red-500">
+            {String(errors.bio.message)}
+          </p>
         )}
-        <p className="mt-1 text-sm text-gray-500">{(bio || "").length}/500 characters</p>
+        <p className="mt-1 text-sm text-gray-500">
+          {(bio || "").length}/500 characters
+        </p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-400">
           Skills & Expertise
         </label>
 
@@ -247,17 +282,13 @@ export function EmployeeForm({
             type="text"
             value={newSkill}
             onChange={(e) => setNewSkill(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addSkill())}
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            onKeyDown={(e) =>
+              e.key === "Enter" && (e.preventDefault(), addSkill())
+            }
+            className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
             placeholder="Add a skill..."
           />
-          <button
-            type="button"
-            onClick={addSkill}
-            className="flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Add
-          </button>
+          <PrimaryButton name="Add" type="button" onClick={addSkill} />
         </div>
 
         {skills && skills.length > 0 && (
@@ -265,13 +296,13 @@ export function EmployeeForm({
             {skills.map((skill, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700"
+                className="rounded-xl border-2 border-indigo-600 px-3 py-2 dark:bg-black"
               >
                 {skill}
                 <button
                   type="button"
                   onClick={() => removeSkill(skill)}
-                  className="ml-2 text-indigo-500 hover:text-indigo-700"
+                  className="hover:text-indigo-70 text-md ml-2 cursor-pointer text-rose-600"
                 >
                   ×
                 </button>
@@ -282,8 +313,14 @@ export function EmployeeForm({
       </div>
 
       <div className="flex items-center justify-end gap-4 pt-4">
-        <SecondaryButton name="Cancel" onClick={onCancel} />
-        <PrimaryButton name={isSubmitting ? "Saving..." : submitLabel} type="submit" />
+        <SecondaryButton
+        name="Cancel"
+        onClick={onCancel}
+        />
+        <PrimaryButton
+          name={isSubmitting ? "Saving..." : submitLabel}
+          type="submit"
+        />
       </div>
     </form>
   );

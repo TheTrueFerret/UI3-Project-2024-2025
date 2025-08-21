@@ -2,23 +2,30 @@
 
 import { Desk } from "@/models/Desk";
 import {
+  bulkDeleteDesks,
+  bulkUpdateDesks,
   createDesk,
   deleteDesk,
-  getDesksByDepartmentId,
+  getDesks,
   updateDesk,
 } from "@/services/deskService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useDesks(departmentId: string) {
+export function useDesks(departmentId: string | null) {
   const queryClient = useQueryClient();
+  const cacheKey = ["desks", departmentId ?? "all"];
 
   const {
     isLoading,
     isError,
     data: desks,
   } = useQuery({
-    queryKey: ["desks", departmentId],
-    queryFn: () => getDesksByDepartmentId(departmentId),
+    queryKey: [cacheKey],
+    queryFn: () => getDesks(departmentId),
+    refetchInterval: 2000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
+    staleTime: 0,
   });
 
   const {
@@ -34,7 +41,7 @@ export function useDesks(departmentId: string) {
       return desks.map((d) => (d.id === updatedDesk.id ? updatedDesk : d));
     },
     onSuccess: (updatedDesks) => {
-      queryClient.setQueryData(["desks", departmentId], updatedDesks);
+      queryClient.setQueryData([cacheKey], updatedDesks);
     },
   });
 
@@ -51,7 +58,7 @@ export function useDesks(departmentId: string) {
       return desks.filter((desk) => desk.id !== deskId);
     },
     onSuccess: (newDesks) => {
-      queryClient.setQueryData(["desks", departmentId], newDesks);
+      queryClient.setQueryData([cacheKey], newDesks);
     },
   });
 
@@ -68,8 +75,74 @@ export function useDesks(departmentId: string) {
       return [...desks, createdDesk];
     },
     onSuccess: (updatedDesks) => {
-      queryClient.setQueryData(["desks", departmentId], updatedDesks);
+      queryClient.setQueryData([cacheKey], updatedDesks);
     },
+  });
+
+
+  const {
+    mutateAsync: mutateDeleteDesks,
+    isPending: isDeletingDesks,
+    isError: isErrorDeletingDesks,
+  } = useMutation({
+    mutationFn: async (deptId: string) => {
+      let cachedDesks = desks
+      if (!cachedDesks) {
+        cachedDesks = await getDesks(deptId);
+      }
+      const departmentDesks = cachedDesks.filter((d) => d.departmentId === deptId);
+
+      // Block if any desk is permanently assigned to a user
+      const hasPermanentAssigned = departmentDesks.some(
+        (d) => d.isPermanent && d.userId !== null && d.userId !== undefined
+      );
+      if (hasPermanentAssigned) {
+        throw new Error(
+          "Cannot delete department: at least one desk is permanently assigned to a user."
+        );
+      }
+      
+      const deskIds = departmentDesks.map((d) => d.id);
+      await bulkDeleteDesks(deskIds);
+
+      queryClient.setQueryData<Desk[]>(["desks", deptId], []);
+
+      // Return deleted desk ids so callers can unassign affected users
+      return departmentDesks.map((d) => d.id);
+    }
+  });
+
+
+  const {
+    mutateAsync: mutateEmptyDesks,
+    isPending: isEmptyingDesks,
+    isError: isErrorEmptyingDesks,
+  } = useMutation({
+    mutationFn: async (deskIds?: string[]) => {
+      let cachedDesks = desks;
+      if (!cachedDesks) {
+        cachedDesks = await getDesks(departmentId);
+      }
+      // Select target desks: either by given ids or all non-permanent desks
+      const targets = (deskIds && deskIds.length > 0)
+        ? cachedDesks.filter((d) => deskIds.includes(d.id))
+        : cachedDesks.filter((d) => !d.isPermanent);
+
+      if (targets.length === 0) {
+        return [] as string[];
+      }
+
+      const updates = targets.map((d) => ({ ...d, userId: null }));
+      const updatedDesks = await bulkUpdateDesks(updates);
+
+      const newCache = cachedDesks.map((d) => {
+        const updated = updatedDesks.find((u) => u.id === d.id);
+        return updated ? updated : d;
+      });
+      queryClient.setQueryData(cacheKey, newCache);
+
+      return updatedDesks.map((d) => d.id);
+    }
   });
 
   return {
@@ -85,5 +158,11 @@ export function useDesks(departmentId: string) {
     createDesk: mutateCreateDesk,
     isCreatingDesk,
     isErrorCreatingDesk,
+    deleteDesks: mutateDeleteDesks,
+    isDeletingDesks,
+    isErrorDeletingDesks,
+    emptyDesks: mutateEmptyDesks,
+    isEmptyingDesks,
+    isErrorEmptyingDesks,
   };
 }

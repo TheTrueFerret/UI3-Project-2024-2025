@@ -1,18 +1,17 @@
 "use client";
 
 import { useCallback, useState, ChangeEvent, KeyboardEvent } from "react";
+import { PrimaryButton } from "../universal/buttons/PrimaryButton";
 
 interface SkillFilterProps {
   skills: string[];
   onChange: (skills: string[]) => void;
-  className?: string;
   placeholder?: string;
 }
 
 export function SkillFilter({
   skills,
   onChange,
-  className,
   placeholder = "Type skill and press Enter or comma",
 }: SkillFilterProps) {
   const [skillInput, setSkillInput] = useState("");
@@ -35,7 +34,7 @@ export function SkillFilter({
       }
       onChange(newSkills);
     },
-    [skills, onChange]
+    [skills, onChange],
   );
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -56,8 +55,10 @@ export function SkillFilter({
   };
 
   return (
-    <div className={className}>
-      <label className="mb-1 block text-sm font-medium">Skills</label>
+    <div className="flex flex-col">
+      <label className="mb-1 block text-sm font-semibold text-gray-700 dark:text-zinc-400">
+        Filter by Skills:
+      </label>
       <div className="flex gap-2">
         <input
           type="text"
@@ -67,42 +68,39 @@ export function SkillFilter({
           }
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="flex-1 rounded-md border px-3 py-2 text-sm"
+          className="w-full flex-1 appearance-none rounded-xl border-2 border-gray-300 px-3 py-3 text-sm focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
           aria-label="Add skill filter"
         />
-        <button
-          type="button"
+        <PrimaryButton
+          name="Add Skill"
           onClick={() => {
             if (skillInput.trim() !== "") {
               addSkill(skillInput);
               setSkillInput("");
             }
           }}
-          className="rounded-md bg-neutral-100 px-3 py-2 text-sm"
-          aria-label="Add skill"
-        >
-          Add
-        </button>
+        />
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-2">
-        {skills.map((s) => (
-          <div
-            key={s}
-            className="flex items-center gap-2 rounded-full border
-                       border-neutral-300 bg-neutral-50 px-3 py-1 text-sm"
-          >
-            <span>{s}</span>
-            <button
-              onClick={() => removeSkill(s)}
-              aria-label={`Remove ${s}`}
-              className="rounded-full px-1 text-neutral-600 hover:text-neutral-800"
+      {skills && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {skills.map((s, idx) => (
+            <span
+              key={idx}
+              className="rounded-xl border-2 border-indigo-600 px-3 py-2 dark:bg-black"
             >
-              ✕
-            </button>
-          </div>
-        ))}
-      </div>
+              {s}
+              <button
+                type="button"
+                onClick={() => removeSkill(s)}
+                className="hover:text-indigo-70 text-md ml-2 cursor-pointer text-rose-600"
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

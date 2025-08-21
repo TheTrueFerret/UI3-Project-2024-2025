@@ -7,4 +7,5 @@ export interface Desk {
   height: number;
   departmentId: string;
   userId: string | null;
+  isPermanent: boolean;
 }

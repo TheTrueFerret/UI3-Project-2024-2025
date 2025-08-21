@@ -28,7 +28,7 @@ export default function DepartmentPage({
   const highlightDeskId = searchParams.get("highlightDesk");
   const [editMode, setEditMode] = useState<boolean>(false);
   const { user, isAdmin } = useContext(SecurityContext);
-  const { users, updateUser } = useUsers();
+  const { users, updateUser, unassignUsers } = useUsers();
   const [selectedDesk, setSelectedDesk] = useState<any | null>(null);
 
   const {
@@ -42,23 +42,23 @@ export default function DepartmentPage({
     updateDesk,
     deleteDesk,
     createDesk,
+    emptyDesks
   } = useDesks(resolvedParams.id);
 
   useEffect(() => {
-  if (!desks || desks.length === 0) return;
-  if (!highlightDeskId) return;
+    if (!desks || desks.length === 0) return;
+    if (!highlightDeskId) return;
 
-  const deskToHighlight = desks.find((desk) => desk.id === highlightDeskId);
-  if (deskToHighlight) {
-    setSelectedDesk(deskToHighlight);
-  }
-}, [desks, highlightDeskId]);
+    const deskToHighlight = desks.find((desk) => desk.id === highlightDeskId);
+    if (deskToHighlight) {
+      setSelectedDesk(deskToHighlight);
+    }
+  }, [desks, highlightDeskId]);
 
   // To make sure the SelectedDesk is actually not having the wrong position and data!!!
   useEffect(() => {
     setSelectedDesk(null);
   }, [editMode]);
-
 
   async function handleAssignToDesk(desk: Desk) {
     if (!user) {
@@ -85,7 +85,7 @@ export default function DepartmentPage({
     const updatedUser: User = {
       ...toUpdateUser,
       deskId: updatedDesk.id,
-    }
+    };
 
     try {
       await updateDesk(updatedDesk);
@@ -112,8 +112,9 @@ export default function DepartmentPage({
       userId: null as any,
     };
 
-
-    const toUpdateUser: User | undefined = users?.find((u) => u.id === user?.id);
+    const toUpdateUser: User | undefined = users?.find(
+      (u) => u.id === user?.id,
+    );
     if (!toUpdateUser) {
       console.warn("User not found in users list");
       return;
@@ -122,7 +123,7 @@ export default function DepartmentPage({
     const updatedUser: User = {
       ...toUpdateUser,
       deskId: null,
-    }
+    };
 
     try {
       await updateDesk(updatedDesk);
@@ -132,7 +133,6 @@ export default function DepartmentPage({
       console.error("updateDesk unassign failed", err);
     }
   }
-
 
   // Save edits for a selected desk
   async function handleSaveEdit(
@@ -157,6 +157,53 @@ export default function DepartmentPage({
     }
   }
 
+  async function handleEmptyDesks() {
+    if (!isAdmin() || !deleteDesk) {
+      console.warn("Not authorized or deleteDesk not available");
+      return;
+    }
+    try {
+      const nonPermanentDesks = desks.filter((desk) => !desk.isPermanent);
+
+      if (nonPermanentDesks.length === 0) {
+        console.log("No non-permanent desks to empty.");
+        return;
+      }
+
+      const deskIds = nonPermanentDesks.map((d) => d.id);
+      await unassignUsers(deskIds);
+      await emptyDesks(deskIds);
+
+      if (
+        selectedDesk &&
+        !selectedDesk.isPermanent &&
+        deskIds.includes(selectedDesk.id)
+      ) {
+        setSelectedDesk(null);
+      }
+      console.log(`Emptied ${deskIds.length} non-permanent desks`);
+    } catch (err) {
+      console.error("Failed to empty desks", err);
+    }
+  }
+
+  async function handleToggleDeskPermanent(desk: Desk, isPermanent: boolean) {
+    if (!isAdmin() || !updateDesk) {
+      console.warn("Not authorized or updateDesk not available");
+      return;
+    }
+    try {
+      const updatedDesk: Desk = {
+        ...desk,
+        isPermanent: isPermanent,
+      };
+      await updateDesk(updatedDesk);
+      setSelectedDesk(updatedDesk);
+      console.log(`Desk ${isPermanent ? "set as" : "removed from"} permanent`);
+    } catch (err) {
+      console.error("Failed to toggle desk permanent status", err);
+    }
+  }
 
   if (isLoadingDepartment) {
     return <LoadingIcon />;
@@ -210,6 +257,8 @@ export default function DepartmentPage({
             onAssignToDesk={handleAssignToDesk}
             onUnassignDesk={handleUnassignDesk}
             handleSaveEdit={handleSaveEdit}
+            onEmptyDesks={handleEmptyDesks}
+            onToggleDeskPermanent={handleToggleDeskPermanent}
           />
         </DndProvider>
       </div>

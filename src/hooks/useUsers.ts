@@ -1,7 +1,7 @@
 "use client";
 
 import { User } from "@/models/User";
-import { createUser, deleteUser, getUsers, updateUser } from "@/services/userService";
+import { bulkUpdateUsers, createUser, deleteUser, getUsers, updateUser } from "@/services/userService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useUsers() {
@@ -67,6 +67,45 @@ export function useUsers() {
     },
   })
 
+
+  const {
+    mutateAsync: mutateUnassignUsers,
+    isPending: isUnassigningUsers,
+    isError: isErrorUnassigningUsers,
+    error: unassignUsersError,
+  } = useMutation({
+    mutationFn: async (deletedDeskIds: string[]) => {
+      if (!deletedDeskIds || deletedDeskIds.length === 0) {
+        return [] as string[];
+      }
+
+      // try cache first, fallback to service
+      let cachedUsers = queryClient.getQueryData<User[]>(["users"]);
+      if (!cachedUsers) {
+        cachedUsers = await getUsers();
+      }
+
+      const affected = cachedUsers.filter(
+        (u) => u.deskId !== null && deletedDeskIds.includes(u.deskId)
+      );
+
+      if (affected.length === 0) {
+        return [] as string[];
+      }
+      const updates = affected.map((u) => ({ ...u, deskId: null }));
+      await bulkUpdateUsers(updates);
+
+      return cachedUsers.map((u) =>
+        u.deskId !== null && deletedDeskIds.includes(u.deskId)
+          ? { ...u, deskId: null }
+          : u
+      );
+    },
+    onSuccess: (updatedUsers) => {
+      queryClient.setQueryData(["users"], updatedUsers);
+    }
+  });
+
   return {
     isLoading,
     isError,
@@ -80,5 +119,8 @@ export function useUsers() {
     updateUser: mutateUpdateUser,
     isUpdatingUser,
     isUpdatingUserError,
+    unassignUsers: mutateUnassignUsers,
+    isUnassigningUsers,
+    isErrorUnassigningUsers,
   };
 }

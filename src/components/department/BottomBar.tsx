@@ -1,13 +1,7 @@
-import { useEffect, useState } from "react";
-import { useDrag } from "react-dnd";
-import { DragType } from "@/models/DragType";
 import { Desk } from "@/models/Desk";
 import { User } from "@/models/User";
-import { PrimaryButton } from "../universal/buttons/PrimaryButton";
 import { BottomBarView } from "./BottomBarView";
 import { BottomBarEdit } from "./BottomBarEdit";
-import { on } from "events";
-import { is } from "zod/locales";
 
 interface BottomBarProps {
   editMode: boolean;
@@ -22,6 +16,8 @@ interface BottomBarProps {
     widthSize: number,
     heightSize: number,
   ) => void;
+  onEmptyDesks: () => void;
+  onToggleDeskPermanent: (desk: Desk, isPermanent: boolean) => void;
 }
 
 export function BottomBar({
@@ -33,6 +29,8 @@ export function BottomBar({
   onAssignToDesk,
   onUnassignDesk,
   handleSaveEdit,
+  onEmptyDesks,
+  onToggleDeskPermanent
 }: BottomBarProps) {
   return (
     <div className="rounded-2xl border bg-white p-6 dark:border-zinc-800 dark:bg-black">
@@ -64,6 +62,8 @@ export function BottomBar({
               isAdmin={isAdmin}
               onAssignToDesk={onAssignToDesk}
               onUnassignDesk={onUnassignDesk}
+              onEmptyDesks={onEmptyDesks}
+              onToggleDeskPermanent={onToggleDeskPermanent}
             />
           )}
         </div>

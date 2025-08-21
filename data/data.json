@@ -6,7 +6,6 @@
       "lastname": "John",
       "email": "sarah.johnson@company.com",
       "phoneNumber": "+32468175211",
-      "profilePicture": null,
       "skills": [
         "JavaScript",
         "React",
@@ -16,7 +15,7 @@
       "bio": "Full-stack developer with 10000 years of experience building modern web applications. Passionate about clean code and user experience.",
       "status": "remote",
       "role": "admin",
-      "deskId": "1"
+      "deskId": null
     },
     {
       "id": "2",
@@ -51,7 +50,8 @@
       ],
       "bio": "Creative designer with an eye for detail and user-centered design principles. Love turning complex problems into simple solutions.",
       "status": "vacation",
-      "role": "user"
+      "role": "user",
+      "deskId": null
     },
     {
       "id": "4",
@@ -73,52 +73,77 @@
   ],
   "departments": [
     {
-      "id": "1",
-      "name": "Engineering",
-      "description": "Responsible for building and maintaining the company's software products.",
-      "image": "engineering.jpg",
-      "width": 20,
-      "height": 10
-    },
-    {
       "id": "2",
       "name": "Design",
       "description": "Responsible for building and maintaining the company's looks",
       "image": "design.jpg",
       "width": 20,
       "height": 10
+    },
+    {
+      "id": "1755780866283",
+      "name": "Engineering",
+      "description": "a description",
+      "image": "engineering.jpg",
+      "width": 20,
+      "height": 10
     }
   ],
   "desks": [
     {
-      "id": "1",
+      "id": "1755780874006",
       "identification": "A1",
       "x": 2,
       "y": 2,
       "width": 4,
       "height": 2,
-      "departmentId": "1",
-      "userId": "1"
+      "departmentId": "1755780866283",
+      "userId": "1",
+      "isPermanent": true
     },
     {
-      "id": "2",
+      "id": "1755780878371",
+      "identification": "A2",
+      "x": 7,
+      "y": 2,
+      "width": 4,
+      "height": 2,
+      "departmentId": "1755780866283",
+      "userId": null,
+      "isPermanent": false
+    },
+    {
+      "id": "1755780880957",
       "identification": "A3",
       "x": 12,
       "y": 2,
       "width": 4,
       "height": 2,
-      "departmentId": "1",
-      "userId": null
+      "departmentId": "1755780866283",
+      "userId": null,
+      "isPermanent": false
     },
     {
-      "id": "1755643942035",
-      "x": 7,
-      "y": 2,
+      "id": "1755780887923",
+      "identification": "A4",
+      "x": 2,
+      "y": 5,
       "width": 4,
       "height": 2,
-      "departmentId": "1",
+      "departmentId": "1755780866283",
       "userId": null,
-      "identification": "A2"
+      "isPermanent": false
+    },
+    {
+      "id": "1755781034455",
+      "identification": "A6",
+      "x": 12,
+      "y": 5,
+      "width": 4,
+      "height": 2,
+      "departmentId": "1755780866283",
+      "userId": null,
+      "isPermanent": false
     }
   ]
 }

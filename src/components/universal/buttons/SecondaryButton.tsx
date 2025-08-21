@@ -13,10 +13,10 @@ interface SecondaryButtonProps {
 }
 
 const colorClasses = {
-  blue: "border-blue-600 text-blue-600 hover:border-blue-700",
-  indigo: "border-indigo-600 text-indigo-600 hover:border-indigo-700",
-  rose: "border-rose-600 text-rose-600 hover:border-rose-700",
-  amber: "border-amber-500 text-amber-500 hover:border-amber-600",
+  blue: "border-blue-600 text-blue-600 hover:border-blue-700 hover:bg-blue-700",
+  indigo: "border-indigo-600 text-indigo-600 hover:border-indigo-700 hover:bg-indigo-700",
+  rose: "border-rose-600 text-rose-600 hover:border-rose-700 hover:bg-rose-700",
+  amber: "border-amber-500 text-amber-500 hover:border-amber-600 hover:bg-amber-600",
 };
 
 export function SecondaryButton({
@@ -38,7 +38,8 @@ export function SecondaryButton({
 
   return (
     <button
-      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 text-sm font-bold shadow-xl transition-colors hover:bg-neutral-200`}
+      type="button"
+      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 text-sm font-bold shadow-xl transition-colors hover:text-white`}
       onClick={handleClick}
     >
       {icon && <span className={`${icon} h-5 w-5`} />}
