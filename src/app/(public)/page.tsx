@@ -89,9 +89,7 @@ export default function HomePage() {
           {/* Space for some tekst underneath the wireframes */}
           <div className="mt-6">
             <p className="text-left text-sm text-gray-600">
-              {/* Replace this paragraph with your own tekst */}
-              Plaats hier een korte toelichting bij de wireframes — bijvoorbeeld
-              wat ze tonen en welke flows je wilt testen.
+              Voor mijn wireframes wouw ik vooral focussen op verticaliteit waardoor het veel makkelijker is om alles op mobile te displayen... of in ieder geval weinig moeite
             </p>
           </div>
         </section>

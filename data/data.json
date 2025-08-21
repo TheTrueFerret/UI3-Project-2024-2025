@@ -23,17 +23,16 @@
       "lastname": "Chen",
       "email": "michael.chen@company.com",
       "phoneNumber": "+3245234564",
-      "profilePicture": null,
       "skills": [
-        "Python",
-        "Django",
-        "PostgreSQL",
-        "Docker"
+        "Java",
+        "React",
+        "Spring",
+        "dotnet"
       ],
       "bio": "Backend engineer focused on scalable systems and database optimization. Coffee enthusiast and amateur photographer.",
       "status": "remote",
       "role": "user",
-      "deskId": null
+      "deskId": "1755780878371"
     },
     {
       "id": "3",
@@ -41,12 +40,11 @@
       "lastname": "Rodriguez",
       "email": "emily.rodriguez@company.com",
       "phoneNumber": "+3454354678",
-      "profilePicture": null,
       "skills": [
         "UI/UX Design",
-        "Figma",
         "Adobe Creative Suite",
-        "Prototyping"
+        "Prototyping",
+        "Ligma"
       ],
       "bio": "Creative designer with an eye for detail and user-centered design principles. Love turning complex problems into simple solutions.",
       "status": "vacation",
@@ -58,7 +56,7 @@
       "firstname": "David",
       "lastname": "Wilson",
       "email": "david.wilson@company.com",
-      "phoneNumber": "+123135567",
+      "phoneNumber": "+3245356568",
       "profilePicture": "user1.jpg",
       "skills": [
         "DevOps",
@@ -98,7 +96,7 @@
       "width": 4,
       "height": 2,
       "departmentId": "1755780866283",
-      "userId": "2",
+      "userId": null,
       "isPermanent": true
     },
     {
@@ -109,8 +107,8 @@
       "width": 4,
       "height": 2,
       "departmentId": "1755780866283",
-      "userId": null,
-      "isPermanent": false
+      "userId": "2",
+      "isPermanent": true
     },
     {
       "id": "1755780880957",
@@ -147,7 +145,7 @@
     },
     {
       "id": "1755794981874",
-      "identification": "A4",
+      "identification": "C4",
       "x": 7,
       "y": 2,
       "width": 4,
@@ -158,12 +156,23 @@
     },
     {
       "id": "1755794986442",
-      "identification": "A4",
+      "identification": "C1",
       "x": 2,
       "y": 2,
       "width": 4,
       "height": 2,
       "departmentId": "2",
+      "userId": null,
+      "isPermanent": false
+    },
+    {
+      "id": "1755805994016",
+      "identification": "A5",
+      "x": 7,
+      "y": 5,
+      "width": 4,
+      "height": 2,
+      "departmentId": "1755780866283",
       "userId": null,
       "isPermanent": false
     }

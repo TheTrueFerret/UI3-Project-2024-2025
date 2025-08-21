@@ -12,8 +12,9 @@ export default function DashboardPage() {
             </p>
           </div>
         </header>
-        <div>
-          <PrimaryButton name="Go to Departments" />
+        <div className="flex flex-col gap-6 ">
+          <PrimaryButton href="/app/departments" name="Go to Departments" />
+          <PrimaryButton href="/app/employees" name="Go to Employees" />
         </div>
       </div>
     </div>
