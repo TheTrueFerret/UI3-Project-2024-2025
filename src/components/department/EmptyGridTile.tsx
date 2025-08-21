@@ -54,7 +54,7 @@ export function EmptyGridTile({ column, row, onDropDesk, onDropNewDesk }: EmptyG
   return (
     <div
       ref={dropRef}
-      className="border border-gray-800 dark:border-zinc-800"
+      className="border border-gray-300 dark:border-zinc-800"
       style={{
         gridColumn: column,
         gridRow: row,

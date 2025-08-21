@@ -9,6 +9,7 @@ import { UserFormData, userSchema } from "@/schema/UserSchema";
 import { useRouter } from "next/navigation";
 import { EmployeeForm } from "@/components/employees/EmployeeForm";
 import { use } from "react";
+import { User } from "@/models/User";
 
 export default function EditEmployeePage({
   params,
@@ -17,7 +18,7 @@ export default function EditEmployeePage({
 }) {
   const router = useRouter();
   const resolvedParams = use(params);
-  const { user, isLoading, isError, updateUserAsync, isUpdating, updateError } =
+  const { user, isLoading, isError, updateUser, isUpdating, isUpdateError } =
     useUser(resolvedParams.id);
 
   if (isLoading) return <LoadingIcon />;
@@ -27,22 +28,25 @@ export default function EditEmployeePage({
     firstname: user.firstname,
     lastname: user.lastname,
     email: user.email,
-    phoneNumber: user.phoneNumber,
+    phoneNumber: user.phoneNumber ?? "",
     bio: user.bio ?? "",
     skills: user.skills ?? [],
     role: (user.role as UserFormData["role"]) ?? "user",
     status: (user.status as UserFormData["status"]) ?? "office",
+    profilePicture: user.profilePicture ?? "",
   };
 
   async function onSubmit(data: UserFormData) {
-    const updatedUser = {
+    const updatedUser: User = {
       ...user,
       ...data,
       id: resolvedParams.id,
-      deskId: user?.deskId ?? null 
+      deskId: user?.deskId ?? null,
+      phoneNumber: data.phoneNumber ?? "",
+      bio: data.bio ?? "",
     };
 
-    await updateUserAsync(updatedUser);
+    await updateUser(updatedUser);
     router.push(`/app/employees/${resolvedParams.id}`);
   }
 
@@ -71,11 +75,11 @@ export default function EditEmployeePage({
         submitLabel={isUpdating ? "Saving..." : "Save Changes"}
       />
 
-      {updateError && (
+      {isUpdateError && (
         <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
           <p className="text-sm text-red-600">
             Error updating employee:{" "}
-            {String(updateError.message ?? updateError)}
+            {String(isUpdateError)}
           </p>
         </div>
       )}

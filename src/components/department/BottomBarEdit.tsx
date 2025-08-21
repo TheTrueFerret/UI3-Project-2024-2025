@@ -3,6 +3,7 @@ import { PrimaryButton } from "../universal/buttons/PrimaryButton";
 import { DragType } from "@/models/DragType";
 import { useDrag } from "react-dnd";
 import { useState, useEffect } from "react";
+import { SecondaryButton } from "../universal/buttons/SecondaryButton";
 
 interface BottomBarEditProps {
   editMode: boolean;
@@ -87,7 +88,7 @@ export function BottomBarEdit({
             placeholder="Desk id (required)"
             value={identification}
             onChange={(e) => setIdentification(e.target.value)}
-            className="w-full rounded-md border px-2 py-1 sm:w-64"
+                className="w-full sm:w-64 appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
           />
 
           <div className="flex w-full items-center gap-2">
@@ -99,7 +100,7 @@ export function BottomBarEdit({
                   e.target.value as "medium" | "large" | "extralarge",
                 )
               }
-              className="w-full rounded-md border bg-white px-2 py-2 dark:bg-black"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
             >
               <option value="medium">Medium (1.0m)</option>
               <option value="large">Large (1.5m)</option>
@@ -114,7 +115,7 @@ export function BottomBarEdit({
               onChange={(e) =>
                 setWidthSize(e.target.value as "small" | "medium" | "large")
               }
-              className="w-full rounded-md border bg-white px-2 py-2 dark:bg-black"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
             >
               <option value="small">Small (1.5m)</option>
               <option value="medium">Medium (2.0m)</option>
@@ -124,12 +125,10 @@ export function BottomBarEdit({
         </div>
 
         <div className="flex flex-col items-center gap-4 sm:flex-row">
-          <button
+          <SecondaryButton
+            name="Deselect"
             onClick={() => onClearSelection?.()}
-            className="rounded-md border px-4 py-2"
-          >
-            Deselect
-          </button>
+          />
 
           <PrimaryButton
             name="Save"
@@ -155,7 +154,7 @@ export function BottomBarEdit({
             placeholder="Desk id (required to drag)"
             value={identification}
             onChange={(e) => setIdentification(e.target.value)}
-            className="w-full rounded-md border px-2 py-1 sm:w-64"
+                className="w-full sm:w-64 appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
           />
 
           <div className="flex w-full items-center gap-2">
@@ -167,7 +166,7 @@ export function BottomBarEdit({
                   e.target.value as "medium" | "large" | "extralarge",
                 )
               }
-              className="w-full rounded-md border bg-white px-2 py-2 dark:bg-black"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
             >
               <option value="medium">Medium (1.0m)</option>
               <option value="large">Large (1.5m)</option>
@@ -182,7 +181,7 @@ export function BottomBarEdit({
               onChange={(e) =>
                 setWidthSize(e.target.value as "small" | "medium" | "large")
               }
-              className="w-full rounded-md border bg-white px-2 py-2 dark:bg-black"
+                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
             >
               <option value="small">Small (1.5m)</option>
               <option value="medium">Medium (2.0m)</option>
@@ -199,7 +198,7 @@ export function BottomBarEdit({
                 ? "Drag this onto the grid to create a desk"
                 : "Enter an ID to enable drag"
             }
-            className={`flex h-20 w-48 cursor-grab items-center justify-center rounded-md border bg-white px-3 py-2 text-sm font-medium transition-colors select-none dark:bg-black ${
+            className={`flex h-20 w-48 cursor-grab items-center justify-center border bg-white px-3 py-2 text-sm font-medium transition-colors select-none dark:bg-black ${
               isDragging ? "opacity-50" : "opacity-100"
             }`}
           >
@@ -213,18 +212,14 @@ export function BottomBarEdit({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
+          <SecondaryButton
+          name="Reset"
+          onClick={() => {
               setIdentification("");
               setHeightSize("medium");
               setWidthSize("medium");
-            }}
-            className="rounded-md border px-4 py-2"
-          >
-            Reset
-          </button>
-
+          }}
+          />
           <div className="text-xs text-gray-500">
             Drag the tile onto an empty grid cell to create a desk.
           </div>

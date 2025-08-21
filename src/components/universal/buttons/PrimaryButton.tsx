@@ -42,7 +42,7 @@ export function PrimaryButton({
   return (
     <button
       type={type}
-      className={`flex flex-row gap-2 ${colorClasses[color]} cursor-pointer rounded-xl border-1 px-5 py-3 text-sm font-bold text-white shadow-xl transition-colors`}
+      className={`flex flex-row gap-2 ${colorClasses[color]} cursor-pointer rounded-xl border-1 px-5 py-3 text-sm font-bold text-white shadow-md transition-colors`}
       onClick={handleClick}
     >
       {icon && <span className={`${icon} h-5 w-5`} />}

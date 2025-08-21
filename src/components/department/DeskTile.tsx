@@ -37,10 +37,10 @@ export function DeskTile({
       ref={dragRef} // every ref gives an error for react dnd.. can't figure out why
       onClick={() => onSelectDesk?.(desk)}
       className={
-        "group relative flex h-full w-full flex-col items-center justify-center border bg-white  p-2 text-sm font-medium transition-colors dark:bg-black " +
+        "group relative flex h-full w-full flex-col items-center justify-center border p-2 text-sm font-medium transition-colors dark:bg-black " +
         (editMode ? "cursor-grab" : "cursor-pointer") + 
-        (selected ? " border-rose-600 bg-rose-100 dark:bg-rose-950 dark:hover:bg-rose-900 " : " hover:bg-gray-200 dark:hover:bg-zinc-900 ") +
-        (isOccupied ? " border-indigo-600 bg-indigo-100 dark:bg-indigo-950 " : "")
+        (selected ? " border-rose-600 bg-rose-100 dark:bg-rose-950 dark:hover:bg-rose-900 " : " bg-white hover:bg-gray-200 dark:hover:bg-zinc-900 ") +
+        (isOccupied ? " border-indigo-600 bg-indigo-100 dark:bg-indigo-950 " : " ")
       }
       style={{
         gridColumn: `${desk.x} / span ${desk.width}`,

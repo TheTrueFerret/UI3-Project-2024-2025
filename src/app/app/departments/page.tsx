@@ -11,6 +11,7 @@ import { SecurityContext } from "@/context/SecurityContext";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useDesks } from "@/hooks/useDesks";
 import { useUsers } from "@/hooks/useUsers";
+import { Department } from "@/models/Department";
 import { DepartmentFormData } from "@/schema/DepartmentSchema";
 import { useContext, useState } from "react";
 
@@ -18,14 +19,14 @@ export default function DepartmentsPage() {
   const { departments, isError, isLoading, deleteDepartment } =
     useDepartments();
 
-  const { deleteDesks } = useDesks();
+  const { deleteDesks } = useDesks(null);
   const { unassignUsers } = useUsers();
 
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
 
   const [selectedDepartment, setSelectedDepartment] =
-    useState<DepartmentFormData | null>(null);
+    useState<Department | null>(null);
 
   const { isAdmin } = useContext(SecurityContext);
 
@@ -81,6 +82,7 @@ export default function DepartmentsPage() {
             onEdit={() => {
               // store selected department then open the edit modal
               setSelectedDepartment({
+                id: d.id,
                 name: d.name,
                 description: d.description,
                 image: d.image ?? "",

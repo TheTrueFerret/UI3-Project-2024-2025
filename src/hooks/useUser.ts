@@ -16,9 +16,13 @@ export function useUser(userId: string) {
     queryFn: () => getUser(userId),
   });
 
-  const updateUserMutation = useMutation({
-    mutationFn: (userData: User) => {
-      return updateUser(userData);
+  const {
+    mutate: updateUserMutation,
+    isPending: isUpdating,
+    isError: isUpdateError,
+  } = useMutation({
+    mutationFn: async (userData: User) => {
+      return await updateUser(userData);
     },
     onSuccess: (updatedUser) => {
       queryClient.setQueryData(["user", userId], updatedUser);
@@ -32,10 +36,8 @@ export function useUser(userId: string) {
     isLoading,
     isError,
     user,
-    updateUser: updateUserMutation.mutate,
-    updateUserAsync: updateUserMutation.mutateAsync,
-    isUpdating: updateUserMutation.isPending,
-    updateError: updateUserMutation.error,
-    isUpdateSuccess: updateUserMutation.isSuccess,
+    updateUser: updateUserMutation,
+    isUpdating,
+    isUpdateError,
   };
 }

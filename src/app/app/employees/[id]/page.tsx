@@ -5,6 +5,7 @@ import { ErrorCard } from "@/components/universal/ErrorCard";
 import { LoadingIcon } from "@/components/universal/LoadingIcon";
 import { MainContent } from "@/components/universal/MainContent";
 import { RoleBadge } from "@/components/universal/RoleBadge";
+import { SkillsRow } from "@/components/universal/SkillsRow";
 import { StatusBadge } from "@/components/universal/StatusBadge";
 import { PrimaryButton } from "@/components/universal/buttons/PrimaryButton";
 import { SecondaryButton } from "@/components/universal/buttons/SecondaryButton";
@@ -25,21 +26,6 @@ export default function EmployeePage({
   const { user: loggedInUser, isAdmin } = useContext(SecurityContext);
   const { desk } = useDesk(user?.deskId ?? "");
 
-  // Skills component
-  function SkillsGrid({ skills }: { skills: string[] }) {
-    return (
-      <div className="flex flex-wrap gap-2">
-        {skills.map((skill, index) => (
-          <span
-            key={index}
-            className="inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-    );
-  }
 
   if (isLoading) {
     return <LoadingIcon />;
@@ -119,7 +105,7 @@ export default function EmployeePage({
                 <span className="mr-3 text-xl">📝</span>
                 About
               </h3>
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
+              <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
                 {user.bio ? (
                   <p className="leading-relaxed">{user.bio}</p>
                 ) : (
@@ -134,9 +120,9 @@ export default function EmployeePage({
                 <span className="mr-3 text-xl">🚀</span>
                 Skills & Expertise
               </h3>
-              <div className="rounded-xl bg-gray-50 p-6 dark:bg-zinc-950">
+              <div className="rounded-2xl border border-gray-200 dark:border-zinc-800 bg-gray-50 p-6 dark:bg-zinc-950">
                 {user.skills && user.skills.length > 0 ? (
-                  <SkillsGrid skills={user.skills} />
+                  <SkillsRow skills={user.skills} />
                 ) : (
                   <p className="text-gray-500 italic">No skills listed</p>
                 )}
@@ -154,11 +140,11 @@ export default function EmployeePage({
                 </Link>
               ) : (
                 <button
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-gray-300 px-6 py-3 font-medium text-white"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg px-6 py-6 font-medium text-gray-300 dark:text-zinc-700"
                   disabled
                   title="This employee is not assigned to a desk"
                 >
-                  📍 No Desk Assigned
+                  No Desk Assigned
                 </button>
               )}
             </div>

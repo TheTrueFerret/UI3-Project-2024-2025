@@ -1,4 +1,3 @@
-
 interface StatusBadgeProps {
   status: "office" | "remote" | "vacation" | "sick";
 }
@@ -6,17 +5,17 @@ interface StatusBadgeProps {
 export function StatusBadge({ status }: StatusBadgeProps) {
   const statusConfig = {
     office: {
-      bg: "bg-green-100",
-      text: "text-green-800",
+      bg: "bg-green-800",
+      text: "text-green-100",
       label: "In Office",
     },
-    remote: { bg: "bg-blue-100", text: "text-blue-800", label: "Remote" },
+    remote: { bg: "bg-blue-800", text: "text-blue-100", label: "Remote" },
     vacation: {
-      bg: "bg-orange-100",
-      text: "text-orange-800",
+      bg: "bg-amber-800",
+      text: "text-amber-100",
       label: "On Vacation",
     },
-    sick: { bg: "bg-red-100", text: "text-red-800", label: "Sick Leave" },
+    sick: { bg: "bg-rose-800", text: "text-rose-100", label: "Sick Leave" },
   };
 
   const config = statusConfig[status as keyof typeof statusConfig];
@@ -32,8 +31,8 @@ export function StatusBadge({ status }: StatusBadgeProps) {
             : status === "remote"
               ? "bg-blue-500"
               : status === "vacation"
-                ? "bg-orange-500"
-                : "bg-red-500"
+                ? "bg-amber-500"
+                : "bg-rose-500"
         }`}
       ></span>
       {config.label}

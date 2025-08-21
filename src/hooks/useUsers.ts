@@ -72,7 +72,6 @@ export function useUsers() {
     mutateAsync: mutateUnassignUsers,
     isPending: isUnassigningUsers,
     isError: isErrorUnassigningUsers,
-    error: unassignUsersError,
   } = useMutation({
     mutationFn: async (deletedDeskIds: string[]) => {
       if (!deletedDeskIds || deletedDeskIds.length === 0) {

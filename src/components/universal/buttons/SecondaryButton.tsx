@@ -39,7 +39,7 @@ export function SecondaryButton({
   return (
     <button
       type="button"
-      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 text-sm font-bold shadow-xl transition-colors hover:text-white`}
+      className={`flex flex-row gap-2 border-2 ${colorClasses[color]} cursor-pointer rounded-xl px-5 py-3 text-sm font-bold shadow-md transition-colors hover:text-white`}
       onClick={handleClick}
     >
       {icon && <span className={`${icon} h-5 w-5`} />}
