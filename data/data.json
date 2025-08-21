@@ -6,6 +6,7 @@
       "lastname": "John",
       "email": "sarah.johnson@company.com",
       "phoneNumber": "+32468175211",
+      "profilePicture": "user2.jpg",
       "skills": [
         "JavaScript",
         "React",
@@ -21,7 +22,7 @@
       "firstname": "Michael",
       "lastname": "Chen",
       "email": "michael.chen@company.com",
-      "phoneNumber": "+1-555-0124",
+      "phoneNumber": "+3245234564",
       "profilePicture": null,
       "skills": [
         "Python",
@@ -32,14 +33,14 @@
       "bio": "Backend engineer focused on scalable systems and database optimization. Coffee enthusiast and amateur photographer.",
       "status": "remote",
       "role": "user",
-      "deskId": "1755780874006"
+      "deskId": null
     },
     {
       "id": "3",
       "firstname": "Emily",
       "lastname": "Rodriguez",
       "email": "emily.rodriguez@company.com",
-      "phoneNumber": "+1-555-0125",
+      "phoneNumber": "+3454354678",
       "profilePicture": null,
       "skills": [
         "UI/UX Design",
@@ -57,8 +58,8 @@
       "firstname": "David",
       "lastname": "Wilson",
       "email": "david.wilson@company.com",
-      "phoneNumber": "+1-555-0126",
-      "profilePicture": null,
+      "phoneNumber": "+123135567",
+      "profilePicture": "user1.jpg",
       "skills": [
         "DevOps",
         "AWS",

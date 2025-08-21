@@ -1,4 +1,3 @@
-import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/navigation/Navbar";
 
 export default function PublicLayout({
@@ -7,10 +6,8 @@ export default function PublicLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="h-full w-full">
-      <Navbar />
+    <div className="h-screen w-screen">
       <main>{children}</main>
-      <Footer />
     </div>
   );
 }
