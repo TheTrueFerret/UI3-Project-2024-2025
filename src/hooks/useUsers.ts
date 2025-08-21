@@ -1,7 +1,13 @@
 "use client";
 
 import { User } from "@/models/User";
-import { bulkUpdateUsers, createUser, deleteUser, getUsers, updateUser } from "@/services/userService";
+import {
+  bulkUpdateUsers,
+  createUser,
+  deleteUser,
+  getUsers,
+  updateUser,
+} from "@/services/userService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useUsers() {
@@ -48,7 +54,7 @@ export function useUsers() {
     onSuccess: (updatedUsers) => {
       queryClient.setQueryData(["users"], updatedUsers);
     },
-  })
+  });
 
   const {
     mutate: mutateUpdateUser,
@@ -65,8 +71,7 @@ export function useUsers() {
     onSuccess: (updatedUsers) => {
       queryClient.setQueryData(["users"], updatedUsers);
     },
-  })
-
+  });
 
   const {
     mutateAsync: mutateUnassignUsers,
@@ -85,7 +90,7 @@ export function useUsers() {
       }
 
       const affected = cachedUsers.filter(
-        (u) => u.deskId !== null && deletedDeskIds.includes(u.deskId)
+        (u) => u.deskId !== null && deletedDeskIds.includes(u.deskId),
       );
 
       if (affected.length === 0) {
@@ -97,12 +102,12 @@ export function useUsers() {
       return cachedUsers.map((u) =>
         u.deskId !== null && deletedDeskIds.includes(u.deskId)
           ? { ...u, deskId: null }
-          : u
+          : u,
       );
     },
     onSuccess: (updatedUsers) => {
       queryClient.setQueryData(["users"], updatedUsers);
-    }
+    },
   });
 
   return {

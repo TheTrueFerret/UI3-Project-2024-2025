@@ -79,29 +79,30 @@ export function useDesks(departmentId: string | null) {
     },
   });
 
-
   const {
     mutateAsync: mutateDeleteDesks,
     isPending: isDeletingDesks,
     isError: isErrorDeletingDesks,
   } = useMutation({
     mutationFn: async (deptId: string) => {
-      let cachedDesks = desks
+      let cachedDesks = desks;
       if (!cachedDesks) {
         cachedDesks = await getDesks(deptId);
       }
-      const departmentDesks = cachedDesks.filter((d) => d.departmentId === deptId);
+      const departmentDesks = cachedDesks.filter(
+        (d) => d.departmentId === deptId,
+      );
 
       // Block if any desk is permanently assigned to a user
       const hasPermanentAssigned = departmentDesks.some(
-        (d) => d.isPermanent && d.userId !== null && d.userId !== undefined
+        (d) => d.isPermanent && d.userId !== null && d.userId !== undefined,
       );
       if (hasPermanentAssigned) {
         throw new Error(
-          "Cannot delete department: at least one desk is permanently assigned to a user."
+          "Cannot delete department: at least one desk is permanently assigned to a user.",
         );
       }
-      
+
       const deskIds = departmentDesks.map((d) => d.id);
       await bulkDeleteDesks(deskIds);
 
@@ -109,9 +110,8 @@ export function useDesks(departmentId: string | null) {
 
       // Return deleted desk ids so callers can unassign affected users
       return departmentDesks.map((d) => d.id);
-    }
+    },
   });
-
 
   const {
     mutateAsync: mutateEmptyDesks,
@@ -124,9 +124,10 @@ export function useDesks(departmentId: string | null) {
         cachedDesks = await getDesks(departmentId);
       }
       // Select target desks: either by given ids or all non-permanent desks
-      const targets = (deskIds && deskIds.length > 0)
-        ? cachedDesks.filter((d) => deskIds.includes(d.id))
-        : cachedDesks.filter((d) => !d.isPermanent);
+      const targets =
+        deskIds && deskIds.length > 0
+          ? cachedDesks.filter((d) => deskIds.includes(d.id))
+          : cachedDesks.filter((d) => !d.isPermanent);
 
       if (targets.length === 0) {
         return [] as string[];
@@ -142,7 +143,7 @@ export function useDesks(departmentId: string | null) {
       queryClient.setQueryData(cacheKey, newCache);
 
       return updatedDesks.map((d) => d.id);
-    }
+    },
   });
 
   return {

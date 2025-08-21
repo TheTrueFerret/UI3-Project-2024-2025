@@ -9,14 +9,22 @@ export const userSchema = z.object({
     .string()
     .min(1, "Last name is required")
     .max(50, "Last name must be less than 50 characters"),
-  email: z.email("Please enter a valid email address").min(1, "Email is required"),
-  phoneNumber: z.preprocess((v) => {
-    if (typeof v === "string") {
-      const s = v.trim();
-      return s === "" ? undefined : s;
-    }
-    return v;
-  }, z.string().regex(/^[\+]?[1-9][\d]{0,15}$/, "Please enter a valid phone number").optional()),
+  email: z
+    .email("Please enter a valid email address")
+    .min(1, "Email is required"),
+  phoneNumber: z.preprocess(
+    (v) => {
+      if (typeof v === "string") {
+        const s = v.trim();
+        return s === "" ? undefined : s;
+      }
+      return v;
+    },
+    z
+      .string()
+      .regex(/^[\+]?[1-9][\d]{0,15}$/, "Please enter a valid phone number")
+      .optional(),
+  ),
   bio: z.preprocess((v) => {
     if (typeof v === "string") {
       const s = v.trim();

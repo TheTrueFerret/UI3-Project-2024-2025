@@ -26,7 +26,6 @@ export default function EmployeePage({
   const { user: loggedInUser, isAdmin } = useContext(SecurityContext);
   const { desk } = useDesk(user?.deskId ?? "");
 
-
   if (isLoading) {
     return <LoadingIcon />;
   }
@@ -120,7 +119,7 @@ export default function EmployeePage({
                 <span className="mr-3 text-xl">🚀</span>
                 Skills & Expertise
               </h3>
-              <div className="rounded-2xl border border-gray-200 dark:border-zinc-800 bg-gray-50 p-6 dark:bg-zinc-950">
+              <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
                 {user.skills && user.skills.length > 0 ? (
                   <SkillsRow skills={user.skills} />
                 ) : (

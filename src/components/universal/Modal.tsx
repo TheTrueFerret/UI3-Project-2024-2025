@@ -15,7 +15,7 @@ export function Modal({ title, children, onClose }: ModalProps) {
         className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-xl rounded-3xl bg-white dark:bg-black p-6 shadow-2xl">
+      <div className="relative z-10 w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl dark:bg-black">
         {title ? (
           <div className="mb-4">
             <h2 className="text-lg font-semibold">{title}</h2>

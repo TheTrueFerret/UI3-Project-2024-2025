@@ -14,9 +14,11 @@ interface SecondaryButtonProps {
 
 const colorClasses = {
   blue: "border-blue-600 text-blue-600 hover:border-blue-700 hover:bg-blue-700",
-  indigo: "border-indigo-600 text-indigo-600 hover:border-indigo-700 hover:bg-indigo-700",
+  indigo:
+    "border-indigo-600 text-indigo-600 hover:border-indigo-700 hover:bg-indigo-700",
   rose: "border-rose-600 text-rose-600 hover:border-rose-700 hover:bg-rose-700",
-  amber: "border-amber-500 text-amber-500 hover:border-amber-600 hover:bg-amber-600",
+  amber:
+    "border-amber-500 text-amber-500 hover:border-amber-600 hover:bg-amber-600",
 };
 
 export function SecondaryButton({

@@ -72,7 +72,7 @@ export function BottomBarView({
           </div>
         </div>
       ) : (
-        <div className="flex flex-row w-full justify-evenly">
+        <div className="flex w-full flex-row justify-evenly">
           {isAdmin && (
             <div className="w-full pt-2">
               <PrimaryButton name={"Empty all desks"} onClick={onEmptyDesks} />

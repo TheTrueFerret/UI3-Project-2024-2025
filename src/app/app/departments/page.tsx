@@ -30,7 +30,6 @@ export default function DepartmentsPage() {
 
   const { isAdmin } = useContext(SecurityContext);
 
-
   if (isLoading) {
     return <LoadingIcon />;
   }
@@ -38,7 +37,6 @@ export default function DepartmentsPage() {
   if (isError) {
     return <ErrorCard />;
   }
-
 
   async function handleDelete(departmentId: string) {
     try {
@@ -53,7 +51,6 @@ export default function DepartmentsPage() {
     }
   }
 
-  
   return (
     <MainContent>
       <header className="mb-6 flex w-full flex-row justify-between">

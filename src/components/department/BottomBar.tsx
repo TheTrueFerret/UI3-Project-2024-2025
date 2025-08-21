@@ -30,10 +30,10 @@ export function BottomBar({
   onUnassignDesk,
   handleSaveEdit,
   onEmptyDesks,
-  onToggleDeskPermanent
+  onToggleDeskPermanent,
 }: BottomBarProps) {
   return (
-    <div className="rounded-2xl border bg-white p-6 border-gray-200 dark:border-zinc-800 dark:bg-black">
+    <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
       <div className="flex h-full flex-col">
         <div className="flex items-start justify-between">
           <h2 className="text-lg font-medium">

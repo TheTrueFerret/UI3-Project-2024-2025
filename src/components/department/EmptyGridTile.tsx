@@ -16,14 +16,19 @@ interface EmptyGridTileProps {
   }) => void;
 }
 
-export function EmptyGridTile({ column, row, onDropDesk, onDropNewDesk }: EmptyGridTileProps) {
+export function EmptyGridTile({
+  column,
+  row,
+  onDropDesk,
+  onDropNewDesk,
+}: EmptyGridTileProps) {
   const [{ isOver, canDrop }, dropRef] = useDrop(
     () => ({
       accept: [DragType.DESK, DragType.DESK_TEMPLATE],
       drop: (item: any, monitor) => {
         if (!monitor) return;
 
-         if (item?.type === DragType.DESK && item?.desk?.id) {
+        if (item?.type === DragType.DESK && item?.desk?.id) {
           onDropDesk?.(item.desk);
           return { handled: true };
         }

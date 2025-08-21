@@ -50,9 +50,7 @@ export function RouteGuard({
 
   // Show loading or nothing while redirecting
   if (requireAuth && !isAuthenticated()) {
-    return (
-      <LoadingIcon />
-    );
+    return <LoadingIcon />;
   }
 
   // Check role/permission access

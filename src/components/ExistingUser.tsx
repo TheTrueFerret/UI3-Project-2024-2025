@@ -14,7 +14,7 @@ export function ExistingUser({ user, onClick }: ExistingUserProps) {
   return (
     <div
       onClick={onClick}
-      className="flex cursor-pointer flex-row items-center gap-6 rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:bg-gray-100 dark:bg-black dark:border-zinc-800"
+      className="flex cursor-pointer flex-row items-center gap-6 rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:bg-gray-100 dark:border-zinc-800 dark:bg-black hover:dark:bg-zinc-900"
     >
       <AccountIcon user={user} />
       <div className="flex flex-col gap-2">

@@ -35,7 +35,7 @@ export async function updateUser(user: User) {
 
 export async function bulkUpdateUsers(users: User[]) {
   const updated = await Promise.all(
-    users.map((u) => axios.put<User>(`/users/${u.id}`, u).then((r) => r.data))
+    users.map((u) => axios.put<User>(`/users/${u.id}`, u).then((r) => r.data)),
   );
   return updated;
 }

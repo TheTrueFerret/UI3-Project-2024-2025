@@ -4,7 +4,6 @@ import { getDeskById } from "@/services/deskService";
 import { useQuery } from "@tanstack/react-query";
 
 export function useDesk(deskId: string) {
-
   const {
     isLoading,
     isError,
@@ -18,6 +17,5 @@ export function useDesk(deskId: string) {
     isLoading,
     isError,
     desk,
-  }
+  };
 }
-

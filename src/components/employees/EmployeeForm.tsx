@@ -313,10 +313,7 @@ export function EmployeeForm({
       </div>
 
       <div className="flex items-center justify-end gap-4 pt-4">
-        <SecondaryButton
-        name="Cancel"
-        onClick={onCancel}
-        />
+        <SecondaryButton name="Cancel" onClick={onCancel} />
         <PrimaryButton
           name={isSubmitting ? "Saving..." : submitLabel}
           type="submit"

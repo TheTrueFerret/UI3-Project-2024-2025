@@ -20,12 +20,12 @@ export function Account({ user }: AccountProps) {
           </div>
 
           <div className="w-full min-w-0 text-center">
-            <h2 className="truncate text-sm font-bold text-gray-700 dark:text-gray-200 group-hover:text-gray-900">
+            <h2 className="truncate text-sm font-bold text-gray-700 group-hover:text-gray-900 dark:text-gray-200">
               {user.firstname} {user.lastname}
             </h2>
           </div>
 
-          <div className="flex-shrink-0 min-w-0 truncate">
+          <div className="min-w-0 flex-shrink-0 truncate">
             <RoleBadge user={user} />
           </div>
         </Link>

@@ -24,7 +24,11 @@ export default function CreateDepartmentModal({ isOpen, onClose }: Props) {
 
   return (
     <Modal title="Create Department" onClose={onClose}>
-      <DepartmentForm onSubmit={handleCreate} onCancel={onClose} submitLabel="Create" />
+      <DepartmentForm
+        onSubmit={handleCreate}
+        onCancel={onClose}
+        submitLabel="Create"
+      />
     </Modal>
   );
 }

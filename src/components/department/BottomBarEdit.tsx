@@ -9,7 +9,11 @@ interface BottomBarEditProps {
   editMode: boolean;
   selectedDesk: Desk | null;
   onClearSelection: () => void;
-  handleSaveEdit: (identification: string, widthSize: number, heightSize: number) => void;
+  handleSaveEdit: (
+    identification: string,
+    widthSize: number,
+    heightSize: number,
+  ) => void;
 }
 
 export function BottomBarEdit({
@@ -67,7 +71,6 @@ export function BottomBarEdit({
     height: heightToTiles[heightSize],
   };
 
-
   const [{ isDragging }, dragRef] = useDrag(
     () => ({
       type: DragType.DESK_TEMPLATE,
@@ -80,151 +83,142 @@ export function BottomBarEdit({
     [identification, widthSize, heightSize, editMode, selectedDesk],
   );
 
-  return (
-    selectedDesk ? (
-      <div className="mt-auto flex w-full flex-col gap-6 pt-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:gap-2">
-          <input
-            placeholder="Desk id (required)"
-            value={identification}
-            onChange={(e) => setIdentification(e.target.value)}
-                className="w-full sm:w-64 appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-          />
+  return selectedDesk ? (
+    <div className="mt-auto flex w-full flex-col gap-6 pt-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:gap-2">
+        <input
+          placeholder="Desk id (required)"
+          value={identification}
+          onChange={(e) => setIdentification(e.target.value)}
+          className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none sm:w-64 dark:border-zinc-600 dark:bg-black"
+        />
 
-          <div className="flex w-full items-center gap-2">
-            <label className="text-xs">Height</label>
-            <select
-              value={heightSize}
-              onChange={(e) =>
-                setHeightSize(
-                  e.target.value as "medium" | "large" | "extralarge",
-                )
-              }
-                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-            >
-              <option value="medium">Medium (1.0m)</option>
-              <option value="large">Large (1.5m)</option>
-              <option value="extralarge">Extra Large (2.0m)</option>
-            </select>
-          </div>
-
-          <div className="flex w-full items-center gap-2">
-            <label className="text-xs">Width</label>
-            <select
-              value={widthSize}
-              onChange={(e) =>
-                setWidthSize(e.target.value as "small" | "medium" | "large")
-              }
-                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-            >
-              <option value="small">Small (1.5m)</option>
-              <option value="medium">Medium (2.0m)</option>
-              <option value="large">Large (2.5m)</option>
-            </select>
-          </div>
+        <div className="flex w-full items-center gap-2">
+          <label className="text-xs">Height</label>
+          <select
+            value={heightSize}
+            onChange={(e) =>
+              setHeightSize(e.target.value as "medium" | "large" | "extralarge")
+            }
+            className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
+          >
+            <option value="medium">Medium (1.0m)</option>
+            <option value="large">Large (1.5m)</option>
+            <option value="extralarge">Extra Large (2.0m)</option>
+          </select>
         </div>
 
-        <div className="flex flex-col items-center gap-4 sm:flex-row">
-          <SecondaryButton
-            name="Deselect"
-            onClick={() => onClearSelection?.()}
-          />
-
-          <PrimaryButton
-            name="Save"
-            onClick={() =>
-              handleSaveEdit(
-                identification,
-                widthToTiles[widthSize],
-                heightToTiles[heightSize],
-              )
+        <div className="flex w-full items-center gap-2">
+          <label className="text-xs">Width</label>
+          <select
+            value={widthSize}
+            onChange={(e) =>
+              setWidthSize(e.target.value as "small" | "medium" | "large")
             }
-          />
-
-          <div className="text-xs text-gray-500">
-            Editing an existing desk. Save to persist changes.
-          </div>
+            className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
+          >
+            <option value="small">Small (1.5m)</option>
+            <option value="medium">Medium (2.0m)</option>
+            <option value="large">Large (2.5m)</option>
+          </select>
         </div>
       </div>
-    ) : (
-      // original Add Desk template UI (unchanged except drag disabled while a desk selected)
-      <div className="mt-auto flex w-full flex-col gap-6 pt-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:gap-2">
-          <input
-            placeholder="Desk id (required to drag)"
-            value={identification}
-            onChange={(e) => setIdentification(e.target.value)}
-                className="w-full sm:w-64 appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-          />
 
-          <div className="flex w-full items-center gap-2">
-            <label className="text-xs">Height</label>
-            <select
-              value={heightSize}
-              onChange={(e) =>
-                setHeightSize(
-                  e.target.value as "medium" | "large" | "extralarge",
-                )
-              }
-                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-            >
-              <option value="medium">Medium (1.0m)</option>
-              <option value="large">Large (1.5m)</option>
-              <option value="extralarge">Extra Large (2.0m)</option>
-            </select>
-          </div>
+      <div className="flex flex-col items-center gap-4 sm:flex-row">
+        <SecondaryButton name="Deselect" onClick={() => onClearSelection?.()} />
 
-          <div className="flex w-full items-center gap-2">
-            <label className="text-xs">Width</label>
-            <select
-              value={widthSize}
-              onChange={(e) =>
-                setWidthSize(e.target.value as "small" | "medium" | "large")
-              }
-                className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
-            >
-              <option value="small">Small (1.5m)</option>
-              <option value="medium">Medium (2.0m)</option>
-              <option value="large">Large (2.5m)</option>
-            </select>
-          </div>
+        <PrimaryButton
+          name="Save"
+          onClick={() =>
+            handleSaveEdit(
+              identification,
+              widthToTiles[widthSize],
+              heightToTiles[heightSize],
+            )
+          }
+        />
+
+        <div className="text-xs text-gray-500">
+          Editing an existing desk. Save to persist changes.
+        </div>
+      </div>
+    </div>
+  ) : (
+    // original Add Desk template UI (unchanged except drag disabled while a desk selected)
+    <div className="mt-auto flex w-full flex-col gap-6 pt-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:gap-2">
+        <input
+          placeholder="Desk id (required to drag)"
+          value={identification}
+          onChange={(e) => setIdentification(e.target.value)}
+          className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none sm:w-64 dark:border-zinc-600 dark:bg-black"
+        />
+
+        <div className="flex w-full items-center gap-2">
+          <label className="text-xs">Height</label>
+          <select
+            value={heightSize}
+            onChange={(e) =>
+              setHeightSize(e.target.value as "medium" | "large" | "extralarge")
+            }
+            className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
+          >
+            <option value="medium">Medium (1.0m)</option>
+            <option value="large">Large (1.5m)</option>
+            <option value="extralarge">Extra Large (2.0m)</option>
+          </select>
         </div>
 
-        <div className="flex flex-col items-center gap-4 sm:flex-row">
-          <div
-            ref={dragRef}
-            title={
-              identification
-                ? "Drag this onto the grid to create a desk"
-                : "Enter an ID to enable drag"
+        <div className="flex w-full items-center gap-2">
+          <label className="text-xs">Width</label>
+          <select
+            value={widthSize}
+            onChange={(e) =>
+              setWidthSize(e.target.value as "small" | "medium" | "large")
             }
-            className={`flex h-20 w-48 cursor-grab items-center justify-center border bg-white px-3 py-2 text-sm font-medium transition-colors select-none dark:bg-black ${
-              isDragging ? "opacity-50" : "opacity-100"
-            }`}
+            className="w-full appearance-none rounded-xl border-2 border-gray-300 px-3 py-2 focus:border-indigo-600 focus:outline-indigo-600 focus:outline-none dark:border-zinc-600 dark:bg-black"
           >
-            <div className="text-center">
-              <div className="truncate font-semibold">
-                {identification || "Enter id…"}
-              </div>
-              <div className="text-xs text-gray-500">
-                {template.width}×{template.height} tiles
-              </div>
+            <option value="small">Small (1.5m)</option>
+            <option value="medium">Medium (2.0m)</option>
+            <option value="large">Large (2.5m)</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center gap-4 sm:flex-row">
+        <div
+          ref={dragRef}
+          title={
+            identification
+              ? "Drag this onto the grid to create a desk"
+              : "Enter an ID to enable drag"
+          }
+          className={`flex h-20 w-48 cursor-grab items-center justify-center border bg-white px-3 py-2 text-sm font-medium transition-colors select-none dark:bg-black ${
+            isDragging ? "opacity-50" : "opacity-100"
+          }`}
+        >
+          <div className="text-center">
+            <div className="truncate font-semibold">
+              {identification || "Enter id…"}
+            </div>
+            <div className="text-xs text-gray-500">
+              {template.width}×{template.height} tiles
             </div>
           </div>
+        </div>
 
-          <SecondaryButton
+        <SecondaryButton
           name="Reset"
           onClick={() => {
-              setIdentification("");
-              setHeightSize("medium");
-              setWidthSize("medium");
+            setIdentification("");
+            setHeightSize("medium");
+            setWidthSize("medium");
           }}
-          />
-          <div className="text-xs text-gray-500">
-            Drag the tile onto an empty grid cell to create a desk.
-          </div>
+        />
+        <div className="text-xs text-gray-500">
+          Drag the tile onto an empty grid cell to create a desk.
         </div>
       </div>
-    )
+    </div>
   );
 }

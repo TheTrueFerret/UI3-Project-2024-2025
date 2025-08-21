@@ -1,7 +1,12 @@
 "use client";
 
 import { Department } from "@/models/Department";
-import { createDepartment, deleteDepartment, getDepartments, updateDepartment } from "@/services/departmentService";
+import {
+  createDepartment,
+  deleteDepartment,
+  getDepartments,
+  updateDepartment,
+} from "@/services/departmentService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useDepartments() {
@@ -33,7 +38,6 @@ export function useDepartments() {
     },
   });
 
-
   const {
     mutate: mutateDeleteDepartment,
     isPending: isDeletingDepartment,
@@ -62,14 +66,13 @@ export function useDepartments() {
       }
       const updatedDepartment = await updateDepartment(department);
       return departments.map((dept) =>
-        dept.id === updatedDepartment.id ? updatedDepartment : dept
+        dept.id === updatedDepartment.id ? updatedDepartment : dept,
       );
     },
     onSuccess: (newDepartments) => {
       queryClient.setQueryData(["departments"], newDepartments);
     },
-  })
-
+  });
 
   return {
     isLoading,

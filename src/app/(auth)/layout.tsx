@@ -9,7 +9,7 @@ export default function AuthLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <QueryClientProvider client={queryClient}>
-      <main className="flex h-screen w-screen flex-col items-center justify-center bg-gray-50 dark:bg-zinc-950 text-black dark:text-white">
+      <main className="flex h-screen w-screen flex-col items-center justify-center bg-gray-50 text-black dark:bg-zinc-950 dark:text-white">
         {children}
       </main>
     </QueryClientProvider>

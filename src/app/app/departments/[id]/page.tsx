@@ -42,7 +42,7 @@ export default function DepartmentPage({
     updateDesk,
     deleteDesk,
     createDesk,
-    emptyDesks
+    emptyDesks,
   } = useDesks(resolvedParams.id);
 
   useEffect(() => {

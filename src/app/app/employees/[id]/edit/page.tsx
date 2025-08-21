@@ -78,8 +78,7 @@ export default function EditEmployeePage({
       {isUpdateError && (
         <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
           <p className="text-sm text-red-600">
-            Error updating employee:{" "}
-            {String(isUpdateError)}
+            Error updating employee: {String(isUpdateError)}
           </p>
         </div>
       )}

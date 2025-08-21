@@ -20,7 +20,7 @@ export function EditDepartmentModal({ isOpen, onClose, department }: Props) {
     const updatedDepartment: Department = {
       ...data,
       id: department?.id ?? "",
-    }
+    };
     await updateDepartment(updatedDepartment);
     onClose();
   }
