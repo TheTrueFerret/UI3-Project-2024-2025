@@ -45,8 +45,12 @@ export default function DepartmentPage({
     emptyDesks,
   } = useDesks(resolvedParams.id);
 
+  // To make sure the SelectedDesk is actually not having the wrong position and data!!!
   useEffect(() => {
-    if (!desks || desks.length === 0) return;
+    setSelectedDesk(null);
+  }, [editMode]);
+
+  useEffect(() => {
     if (!highlightDeskId) return;
 
     const deskToHighlight = desks.find((desk) => desk.id === highlightDeskId);
@@ -54,11 +58,6 @@ export default function DepartmentPage({
       setSelectedDesk(deskToHighlight);
     }
   }, [desks, highlightDeskId]);
-
-  // To make sure the SelectedDesk is actually not having the wrong position and data!!!
-  useEffect(() => {
-    setSelectedDesk(null);
-  }, [editMode]);
 
   async function handleAssignToDesk(desk: Desk) {
     if (!user) {

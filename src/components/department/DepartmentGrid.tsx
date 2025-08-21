@@ -16,6 +16,14 @@ interface DepartmentGridProps {
   selectedDesk: Desk | null;
 }
 
+type HoverPlacement = {
+  column: number;
+  row: number;
+  width: number;
+  height: number;
+  deskId?: string | null;
+} | null;
+
 export function DepartmentGrid({
   department,
   onSelectDesk,
@@ -35,6 +43,7 @@ export function DepartmentGrid({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tileSize, setTileSize] = useState<number | null>(null);
   const [availableHeight, setAvailableHeight] = useState<number | null>(null);
+  const [hoverPlacement, setHoverPlacement] = useState<HoverPlacement>(null);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -46,7 +55,7 @@ export function DepartmentGrid({
       const availableW = el.clientWidth || Math.max(0, rect.width);
       // Give some bottom space for UI chrome (controls, safe area, etc.)
       const viewportH = window.innerHeight || 800;
-      const bottomPadding = 120; // tweak if you have big headers/footers
+      const bottomPadding = 330; // tweak if you have big headers/footers
       const availH = Math.max(
         120,
         Math.floor(viewportH - rect.top - bottomPadding),
@@ -100,12 +109,96 @@ export function DepartmentGrid({
     };
   }, [department?.width, department?.height]);
 
+  // Clear hover when pointer is released (helps when drag ends outside grid)
+  useEffect(() => {
+    function clearHover() {
+      setHoverPlacement(null);
+    }
+    window.addEventListener("pointerup", clearHover);
+    return () => window.removeEventListener("pointerup", clearHover);
+  }, []);
+
+  // helpers for validation
+  function rectsOverlap(
+    a: { x: number; y: number; w: number; h: number },
+    b: {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    },
+  ) {
+    const aLeft = a.x;
+    const aRight = a.x + a.w - 1;
+    const aTop = a.y;
+    const aBottom = a.y + a.h - 1;
+
+    const bLeft = b.x;
+    const bRight = b.x + b.w - 1;
+    const bTop = b.y;
+    const bBottom = b.y + b.h - 1;
+
+    // no overlap if one is left/right/top/bottom of the other
+    if (aRight < bLeft || bRight < aLeft) return false;
+    if (aBottom < bTop || bBottom < aTop) return false;
+    return true;
+  }
+
+  function isPlacementValid(
+    column: number,
+    row: number,
+    width: number,
+    height: number,
+    movingDeskId?: string | null,
+  ) {
+    // bounds check
+    if (column < 1 || row < 1) return false;
+    if (column + width - 1 > department.width) return false;
+    if (row + height - 1 > department.height) return false;
+
+    // collision check with existing desks (skip the moving desk itself)
+    for (const d of desks) {
+      if (movingDeskId && d.id === movingDeskId) continue;
+      if (
+        rectsOverlap(
+          { x: column, y: row, w: width, h: height },
+          { x: d.x, y: d.y, w: d.width, h: d.height },
+        )
+      ) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   async function handleDropDesk(desk: Desk, column: number, row: number) {
-    updateDesk({
-      ...desk,
-      x: column,
-      y: row,
-    });
+    // validate before updating
+    const valid = isPlacementValid(
+      column,
+      row,
+      desk.width,
+      desk.height,
+      desk.id,
+    );
+    // clear hover state
+    setHoverPlacement(null);
+
+    if (!valid) {
+      // invalid: do nothing (desk remains at original coordinates)
+      // optionally you could re-send the original desk to updateDesk to force-state-correction,
+      // but usually skipping update is enough to "move it back".
+      return;
+    }
+
+    try {
+      await updateDesk({
+        ...desk,
+        x: column,
+        y: row,
+      });
+    } catch (err) {
+      console.error("Failed to update desk", err);
+    }
   }
 
   async function handleDropNewDesk(
@@ -123,6 +216,20 @@ export function DepartmentGrid({
     const row = rowParam ?? payload.row;
     if (!createDesk) {
       console.warn("createDesk not available from useDesks");
+      return;
+    }
+
+    // validate
+    const valid = isPlacementValid(
+      column,
+      row,
+      payload.width ?? 1,
+      payload.height ?? 1,
+      null,
+    );
+    setHoverPlacement(null);
+    if (!valid) {
+      // invalid placement: do not create
       return;
     }
 
@@ -146,20 +253,64 @@ export function DepartmentGrid({
   const gridTiles = [];
   for (let x = 1; x <= department.width; x++) {
     for (let y = 1; y <= department.height; y++) {
+      // compute highlight based on hoverPlacement
+      const h = hoverPlacement;
+      const isHighlighted =
+        h !== null &&
+        x >= h.column &&
+        x < h.column + h.width &&
+        y >= h.row &&
+        y < h.row + h.height;
+      const hoverIsValid =
+        h === null ||
+        isPlacementValid(h.column, h.row, h.width, h.height, h.deskId ?? null);
+
       gridTiles.push(
         <EmptyGridTile
           key={`${x}-${y}`}
           column={x}
           row={y}
+          highlight={isHighlighted}
+          highlightInvalid={!!(isHighlighted && !hoverIsValid)}
           onDropDesk={(desk) => handleDropDesk(desk, x, y)}
           onDropNewDesk={(template) =>
-            handleDropNewDesk({
-              ...template,
-              column: x,
-              row: y,
-              identification: template.identification || "default-id",
-            })
+            handleDropNewDesk(
+              {
+                ...template,
+                column: x,
+                row: y,
+                identification: template.identification || "default-id",
+              },
+              x,
+              y,
+            )
           }
+          // notify DepartmentGrid about hovers over tiles so we can highlight full area
+          onHoverPlacement={(
+            item: any,
+            column: number,
+            row: number,
+            isOver: boolean,
+          ) => {
+            if (!isOver) {
+              // clear hover when leaving tile
+              setHoverPlacement(null);
+              return;
+            }
+
+            // compute width/height from item (desk or template)
+            const w = item?.width ?? item?.desk?.width ?? 1;
+            const hght = item?.height ?? item?.desk?.height ?? 1;
+            const deskId = item?.desk?.id ?? null;
+
+            setHoverPlacement({
+              column,
+              row,
+              width: Math.max(1, w),
+              height: Math.max(1, hght),
+              deskId,
+            });
+          }}
         />,
       );
     }

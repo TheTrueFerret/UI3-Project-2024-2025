@@ -8,8 +8,9 @@ import { useUser } from "@/hooks/useUser";
 import { UserFormData, userSchema } from "@/schema/UserSchema";
 import { useRouter } from "next/navigation";
 import { EmployeeForm } from "@/components/employees/EmployeeForm";
-import { use } from "react";
+import { use, useContext } from "react";
 import { User } from "@/models/User";
+import { SecurityContext } from "@/context/SecurityContext";
 
 export default function EditEmployeePage({
   params,
@@ -20,6 +21,7 @@ export default function EditEmployeePage({
   const resolvedParams = use(params);
   const { user, isLoading, isError, updateUser, isUpdating, isUpdateError } =
     useUser(resolvedParams.id);
+  const { user: loggedInUser, isAdmin } = useContext(SecurityContext);
 
   if (isLoading) return <LoadingIcon />;
   if (isError || !user) return <ErrorCard />;
@@ -48,6 +50,20 @@ export default function EditEmployeePage({
 
     await updateUser(updatedUser);
     router.push(`/app/employees/${resolvedParams.id}`);
+  }
+
+  if (!isAdmin() && loggedInUser?.id !== user.id) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <div className="mb-4 text-6xl text-red-500">🚫</div>
+          <h1 className="mb-2 text-2xl font-bold">Access Denied</h1>
+          <p className="text-gray-600">
+            You don't have permission to access this page.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (

@@ -7,7 +7,7 @@ export function NameFilter({ nameFilter, setNameFilter }: NameFilterProps) {
   return (
     <div className="flex flex-col">
       <label className="mb-1 text-sm font-semibold text-gray-700 dark:text-zinc-400">
-        Filter by LastName or FirstName
+        Filter by lastname
       </label>
       <input
         type="text"

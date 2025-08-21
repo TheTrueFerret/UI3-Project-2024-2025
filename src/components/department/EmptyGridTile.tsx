@@ -14,6 +14,14 @@ interface EmptyGridTileProps {
     column: number;
     row: number;
   }) => void;
+  highlight?: boolean;
+  highlightInvalid?: boolean;
+  onHoverPlacement?: (
+    item: any,
+    column: number,
+    row: number,
+    isOver: boolean,
+  ) => void;
 }
 
 export function EmptyGridTile({
@@ -21,6 +29,9 @@ export function EmptyGridTile({
   row,
   onDropDesk,
   onDropNewDesk,
+  highlight = false,
+  highlightInvalid = false,
+  onHoverPlacement,
 }: EmptyGridTileProps) {
   const [{ isOver, canDrop }, dropRef] = useDrop(
     () => ({
@@ -30,6 +41,7 @@ export function EmptyGridTile({
 
         if (item?.type === DragType.DESK && item?.desk?.id) {
           onDropDesk?.(item.desk);
+          onHoverPlacement?.(null, column, row, false);
           return { handled: true };
         }
 
@@ -43,18 +55,40 @@ export function EmptyGridTile({
             column,
             row,
           });
+          onHoverPlacement?.(null, column, row, false);
           return { handled: true };
         }
 
         return { handled: false };
+      },
+      // called frequently while item is over this tile — we use it to forward
+      // the hover origin to the parent DepartmentGrid so it can highlight the
+      // full rectangle of the item
+      hover: (
+        item: any,
+        monitor: { isOver: (arg0: { shallow: boolean }) => any },
+      ) => {
+        // Use shallow to avoid nested hover calls when dragging over children
+        const shallowIsOver = monitor.isOver({ shallow: true });
+        onHoverPlacement?.(item, column, row, !!shallowIsOver);
       },
       collect: (m) => ({
         isOver: m.isOver(),
         canDrop: m.canDrop(),
       }),
     }),
-    [column, row, onDropDesk, onDropNewDesk],
+    [column, row, onDropDesk, onDropNewDesk, onHoverPlacement],
   );
+
+  // highlight precedence: explicit highlight from DepartmentGrid (multi-tile)
+  // > tile isOver & canDrop > default transparent
+  const bgClass = highlight
+    ? highlightInvalid
+      ? "bg-rose-600/70"
+      : "bg-blue-50/50"
+    : isOver && canDrop
+      ? "bg-blue-50/50"
+      : "bg-transparent";
 
   return (
     <div
@@ -65,11 +99,7 @@ export function EmptyGridTile({
         gridRow: row,
       }}
     >
-      <div
-        className={`h-full w-full transition-colors ${
-          isOver && canDrop ? "bg-blue-50/50" : "bg-transparent"
-        }`}
-      />
+      <div className={`h-full w-full transition-colors ${bgClass}`} />
     </div>
   );
 }

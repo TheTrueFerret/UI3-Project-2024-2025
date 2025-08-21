@@ -20,8 +20,7 @@ export function RouteGuard({
   requiredPermissions = [],
   redirectTo = "/login",
 }: RouteGuardProps) {
-  const { user, isAuthenticated, hasRole, initializing } =
-    useContext(SecurityContext);
+  const { user, isAuthenticated, initializing } = useContext(SecurityContext);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -43,7 +42,6 @@ export function RouteGuard({
     requiredRoles,
     redirectTo,
     router,
-    hasRole,
     isAuthenticated,
     initializing,
   ]);
@@ -53,23 +51,7 @@ export function RouteGuard({
     return <LoadingIcon />;
   }
 
-  // Check role/permission access
-  const hasRoleAccess =
-    requiredRoles.length === 0 || requiredRoles.some((role) => hasRole(role));
 
-  if (!hasRoleAccess) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="mb-4 text-6xl text-red-500">🚫</div>
-          <h1 className="mb-2 text-2xl font-bold">Access Denied</h1>
-          <p className="text-gray-600">
-            You don't have permission to access this page.
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   return <>{children}</>;
 }

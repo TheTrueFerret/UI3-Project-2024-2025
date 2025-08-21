@@ -12,7 +12,7 @@ export function ThemeSwitch() {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
+    <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div>

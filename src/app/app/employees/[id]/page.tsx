@@ -129,14 +129,12 @@ export default function EmployeePage({
             </div>
 
             {/* Desk Location Button - Placeholder for future implementation */}
-            <div className="pt-4">
+            <div className="w-full flex flex-col pt-4">
               {user.deskId ? (
-                <Link
+                <PrimaryButton
+                  name="📍 View Desk Location"
                   href={`/app/departments/${desk?.departmentId}?highlightDesk=${desk?.id}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
-                >
-                  📍 View Desk Location
-                </Link>
+                />
               ) : (
                 <button
                   className="flex w-full items-center justify-center gap-2 rounded-lg px-6 py-6 font-medium text-gray-300 dark:text-zinc-700"

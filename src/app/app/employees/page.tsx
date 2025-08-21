@@ -30,12 +30,7 @@ export default function EmployeesPage() {
 
     return users.filter((u) => {
       const lastName = (u.lastname ?? "").toString();
-      const firstName = (u.firstname ?? "").toString();
-      if (
-        nameQ &&
-        !lastName.toLowerCase().includes(nameQ) &&
-        !firstName.toLowerCase().includes(nameQ)
-      ) {
+      if (nameQ && !lastName.toLowerCase().includes(nameQ)) {
         return false;
       }
 
@@ -84,7 +79,7 @@ export default function EmployeesPage() {
 
       {/* Filter area */}
       <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-zinc-800 dark:bg-black">
-        <div className="flex flex-col justify-start gap-3 sm:flex-row sm:items-start sm:gap-4">
+        <div className="flex flex-col justify-center gap-3 sm:flex-row sm:items-start sm:gap-4">
           <div className="flex flex-1 flex-col">
             <NameFilter nameFilter={nameFilter} setNameFilter={setNameFilter} />
           </div>

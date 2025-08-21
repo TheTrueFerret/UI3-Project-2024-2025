@@ -20,7 +20,13 @@ export default function CreateEmployeeModal({ isOpen, onClose }: Props) {
     if (!createUser) {
       throw new Error("Create action not available.");
     }
-    const userData = { id: Date.now().toString(), ...data };
+    const userData = { 
+      id: Date.now().toString(), 
+      deskId: null, 
+      phoneNumber: data.phoneNumber || "",
+      bio: data.bio || "",
+      ...data 
+    };
     createUser(userData);
     onClose();
   }
